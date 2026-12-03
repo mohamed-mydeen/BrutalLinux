@@ -18,14 +18,11 @@ ICONS_DIR = ROOT / "themes" / "icons"
 
 DIRS = [
     "scalable/actions",
-    "scalable/apps",
-    "scalable/categories",
     "scalable/devices",
     "scalable/mimetypes",
     "scalable/places",
     "scalable/status",
     "symbolic/actions",
-    "symbolic/apps",
     "symbolic/places",
     "symbolic/status",
 ]
@@ -54,8 +51,8 @@ def card_svg(c: dict[str, str], body: str, bg: str | None = None) -> str:
     fill = bg or c["surface"]
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">\n'
-        f'  <rect x="8" y="8" width="35" height="35" fill="{c["shadow"]}"/>\n'
-        f'  <rect x="5" y="5" width="35" height="35" fill="{fill}" stroke="{c["border"]}" stroke-width="3"/>\n'
+        f'  <rect x="8" y="8" width="35" height="35" rx="4" fill="{c["shadow"]}"/>\n'
+        f'  <rect x="5" y="5" width="35" height="35" rx="4" fill="{fill}" stroke="{c["border"]}" stroke-width="3"/>\n'
         f"{body}\n"
         "</svg>\n"
     )
@@ -64,8 +61,8 @@ def card_svg(c: dict[str, str], body: str, bg: str | None = None) -> str:
 def folder_svg(c: dict[str, str], glyph: str = "") -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">\n'
-        f'  <rect x="7" y="13" width="37" height="29" fill="{c["shadow"]}"/>\n'
-        f'  <polygon points="4,8 19,8 22,12 41,12 41,39 4,39" fill="{c["yellow"]}" stroke="{c["border"]}" stroke-width="3" stroke-linejoin="miter"/>\n'
+        f'  <rect x="7" y="13" width="37" height="29" rx="3" fill="{c["shadow"]}"/>\n'
+        f'  <polygon points="4,8 19,8 22,12 41,12 41,39 4,39" fill="{c["yellow"]}" stroke="{c["border"]}" stroke-width="3" stroke-linejoin="round"/>\n'
         f'  <line x1="4" y1="16" x2="41" y2="16" stroke="{c["border"]}" stroke-width="2.5"/>\n'
         f"{glyph}\n"
         "</svg>\n"
@@ -76,9 +73,9 @@ def doc_svg(c: dict[str, str], glyph: str, badge_color: str | None = None) -> st
     badge = badge_color or c["yellow"]
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">\n'
-        f'  <rect x="11" y="7" width="29" height="37" fill="{c["shadow"]}"/>\n'
-        f'  <rect x="8" y="4" width="29" height="37" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="3"/>\n'
-        f'  <rect x="8" y="4" width="29" height="9" fill="{badge}" stroke="{c["border"]}" stroke-width="3"/>\n'
+        f'  <rect x="11" y="7" width="29" height="37" rx="3" fill="{c["shadow"]}"/>\n'
+        f'  <rect x="8" y="4" width="29" height="37" rx="3" fill="{c["surface"]}" stroke="{c["border"]}" stroke-width="3"/>\n'
+        f'  <rect x="8" y="4" width="29" height="9" rx="2" fill="{badge}" stroke="{c["border"]}" stroke-width="3"/>\n'
         f"{glyph}\n"
         "</svg>\n"
     )
@@ -101,69 +98,7 @@ def build_icon_map(data: dict, mode: str) -> tuple[dict[str, str], dict[str, str
 
     icons: dict[str, str] = {}
 
-    # --- Apps ---
-    icons["scalable/apps/utilities-terminal.svg"] = card_svg(
-        c,
-        f'  <polyline points="12,16 20,22 12,28" fill="none" stroke="{yel}" stroke-width="3.5" stroke-linecap="square"/>\n'
-        f'  <rect x="23" y="26" width="10" height="3.5" fill="{yel}"/>',
-        bg=blk,
-    )
-    icons["scalable/apps/system-file-manager.svg"] = folder_svg(
-        c,
-        f'  <rect x="16" y="23" width="13" height="4" fill="{blk}"/>\n'
-        f'  <rect x="12" y="20" width="21" height="12" fill="none" stroke="{blk}" stroke-width="2.5"/>',
-    )
-    icons["scalable/apps/web-browser.svg"] = card_svg(
-        c,
-        f'  <circle cx="22.5" cy="22.5" r="10.5" fill="{yel}" stroke="{blk}" stroke-width="2.5"/>\n'
-        f'  <polygon points="22.5,14 26,22.5 22.5,31 19,22.5" fill="{blk}"/>',
-    )
-    icons["scalable/apps/text-editor.svg"] = card_svg(
-        c,
-        f'  <rect x="11" y="11" width="23" height="5" fill="{yel}" stroke="{blk}" stroke-width="2"/>\n'
-        f'  <line x1="11" y1="22" x2="34" y2="22" stroke="{ink}" stroke-width="3"/>\n'
-        f'  <line x1="11" y1="28" x2="34" y2="28" stroke="{ink}" stroke-width="3"/>\n'
-        f'  <line x1="11" y1="34" x2="25" y2="34" stroke="{ink}" stroke-width="3"/>',
-    )
-    icons["scalable/apps/preferences-system.svg"] = card_svg(
-        c,
-        f'  <rect x="15" y="15" width="15" height="15" fill="{yel}" stroke="{blk}" stroke-width="3"/>\n'
-        f'  <rect x="20" y="10" width="5" height="25" fill="{blk}"/>\n'
-        f'  <rect x="10" y="20" width="25" height="5" fill="{blk}"/>\n'
-        f'  <rect x="19" y="19" width="7" height="7" fill="{yel}"/>',
-    )
-    icons["scalable/apps/system-software-install.svg"] = card_svg(
-        c,
-        f'  <rect x="19" y="11" width="7" height="14" fill="{blk}"/>\n'
-        f'  <polygon points="13,22 32,22 22.5,33" fill="{blk}"/>',
-        bg=yel,
-    )
-    icons["scalable/apps/utilities-system-monitor.svg"] = card_svg(
-        c,
-        f'  <polyline points="9,24 16,24 19,14 24,32 28,20 31,24 36,24" fill="none" stroke="{yel}" stroke-width="3"/>',
-        bg=blk,
-    )
-    icons["scalable/apps/accessories-calculator.svg"] = card_svg(
-        c,
-        f'  <rect x="11" y="10" width="23" height="7" fill="{blk}"/>\n'
-        f'  <rect x="11" y="21" width="10" height="7" fill="{yel}" stroke="{blk}" stroke-width="2"/>\n'
-        f'  <rect x="24" y="21" width="10" height="7" fill="{yel}" stroke="{blk}" stroke-width="2"/>\n'
-        f'  <rect x="11" y="30" width="23" height="6" fill="{blk}"/>',
-    )
-    icons["scalable/apps/multimedia-audio-player.svg"] = card_svg(
-        c,
-        f'  <rect x="12" y="25" width="5" height="9" fill="{ink}"/>\n'
-        f'  <rect x="20" y="16" width="5" height="18" fill="{yel}" stroke="{blk}" stroke-width="2"/>\n'
-        f'  <rect x="28" y="11" width="5" height="23" fill="{ink}"/>',
-    )
-    icons["scalable/apps/image-viewer.svg"] = card_svg(
-        c,
-        f'  <polygon points="9,35 19,20 26,29 31,23 37,35" fill="{blk}"/>\n'
-        f'  <rect x="27" y="10" width="7" height="7" fill="{blk}"/>',
-        bg=yel,
-    )
-
-    # --- Places (Folders) ---
+    # --- Places (Folders — official apps stay untouched via Inherited themes) ---
     icons["scalable/places/folder.svg"] = folder_svg(c)
     icons["scalable/places/folder-documents.svg"] = folder_svg(
         c,
@@ -374,14 +309,6 @@ def build_icon_map(data: dict, mode: str) -> tuple[dict[str, str], dict[str, str
         bg=c["info"],
     )
 
-    # --- Categories ---
-    icons["scalable/categories/applications-accessories.svg"] = icons["scalable/apps/accessories-calculator.svg"]
-    icons["scalable/categories/applications-development.svg"] = icons["scalable/apps/utilities-terminal.svg"]
-    icons["scalable/categories/applications-internet.svg"] = icons["scalable/apps/web-browser.svg"]
-    icons["scalable/categories/applications-multimedia.svg"] = icons["scalable/apps/multimedia-audio-player.svg"]
-    icons["scalable/categories/applications-system.svg"] = icons["scalable/apps/preferences-system.svg"]
-    icons["scalable/categories/preferences-desktop.svg"] = icons["scalable/places/user-desktop.svg"]
-
     # --- Symbolic (16x16 Cinnamon / GTK panel & applet icons) ---
     icons["symbolic/actions/edit-paste-symbolic.svg"] = symbolic_svg(
         fg_sym,
@@ -399,13 +326,6 @@ def build_icon_map(data: dict, mode: str) -> tuple[dict[str, str], dict[str, str
         fg_sym,
         f'  <line x1="3" y1="3" x2="13" y2="13" stroke="{fg_sym}" stroke-width="2.5"/>\n'
         f'  <line x1="13" y1="3" x2="3" y2="13" stroke="{fg_sym}" stroke-width="2.5"/>',
-    )
-    icons["symbolic/apps/preferences-system-symbolic.svg"] = symbolic_svg(
-        fg_sym,
-        f'  <rect x="3" y="3" width="10" height="10" fill="none" stroke="{fg_sym}" stroke-width="2.5"/>\n'
-        f'  <rect x="6" y="1" width="4" height="14" fill="{fg_sym}"/>\n'
-        f'  <rect x="1" y="6" width="14" height="4" fill="{fg_sym}"/>\n'
-        f'  <rect x="6" y="6" width="4" height="4" fill="{c["surface"]}"/>',
     )
     icons["symbolic/places/folder-symbolic.svg"] = symbolic_svg(
         fg_sym,
@@ -444,11 +364,6 @@ def build_icon_map(data: dict, mode: str) -> tuple[dict[str, str], dict[str, str
     )
 
     aliases = {
-        "scalable/apps/nemo.svg": "system-file-manager.svg",
-        "scalable/apps/terminal.svg": "utilities-terminal.svg",
-        "scalable/apps/accessories-text-editor.svg": "text-editor.svg",
-        "scalable/apps/cs-general.svg": "preferences-system.svg",
-        "scalable/apps/mintinstall.svg": "system-software-install.svg",
         "scalable/places/inode-directory.svg": "folder.svg",
     }
     return icons, aliases
@@ -460,7 +375,7 @@ def render_index_theme(mode: str) -> str:
     sections: list[str] = [
         "[Icon Theme]",
         f"Name={label}",
-        "Inherits=Adwaita,hicolor",
+        "Inherits=hicolor,Mint-Y,Mint-L,Adwaita",
         f"Comment=Yellow + Black Neo-Brutalist {mode.capitalize()} icon pack",
         f"Directories={dirs_csv}",
         "",
@@ -535,6 +450,10 @@ def validate_icon_pack(mode: str, icons: dict[str, str], aliases: dict[str, str]
         if cache_proc.returncode != 0:
             errors.append(f"{pack_dir}: gtk-update-icon-cache failed: {cache_proc.stderr.strip()}")
 
+    for forbidden in ("scalable/apps", "scalable/categories", "symbolic/apps"):
+        if (pack_dir / forbidden).exists():
+            errors.append(f"{pack_dir}: forbidden app icon override directory exists: {forbidden}")
+
     return errors
 
 
@@ -552,6 +471,8 @@ def main() -> int:
         index_text = render_index_theme(mode)
 
         if args.write:
+            for stale_dir in ("scalable/apps", "scalable/categories", "symbolic/apps"):
+                shutil.rmtree(pack_dir / stale_dir, ignore_errors=True)
             for d in DIRS:
                 (pack_dir / d).mkdir(parents=True, exist_ok=True)
             (pack_dir / "index.theme").write_text(index_text, encoding="utf-8")

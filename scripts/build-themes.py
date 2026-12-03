@@ -17,6 +17,7 @@ CINNAMON_DIR = ROOT / "themes" / "cinnamon"
 METACITY_DIR = ROOT / "themes" / "metacity-1"
 GTK3_DIR = ROOT / "themes" / "gtk-3.0"
 GTK4_DIR = ROOT / "themes" / "gtk-4.0"
+PLANK_DIR = ROOT / "themes" / "plank"
 
 BUTTON_FUNCTIONS = (
     "close",
@@ -35,7 +36,7 @@ def render_tokens_scss(data: dict, mode: str) -> str:
     t = data["themes"][mode]
     yellow = p["color"]["yellow"]["500"]
     black = p["color"]["black"]["pure"]
-    wm_bg = yellow if mode == "light" else t["bg"]["canvas"]
+    wm_bg = t["bg"]["surfaceAlt"] if mode == "light" else t["bg"]["canvas"]
     wm_title = black if mode == "light" else yellow
     lines = [
         f"// Auto-generated from tokens/tokens.json ({mode}) — do not edit manually.",
@@ -45,6 +46,8 @@ def render_tokens_scss(data: dict, mode: str) -> str:
         f"$brutal-border-md: {p['border']['widthMd']};",
         f"$brutal-border-lg: {p['border']['widthLg']};",
         f"$brutal-radius-none: {p['border']['radiusNone']};",
+        f"$brutal-radius-sm: {p['border']['radiusSm']};",
+        f"$brutal-radius-md: {p['border']['radiusMd']};",
         f"$brutal-bg-canvas: {t['bg']['canvas']};",
         f"$brutal-bg-surface: {t['bg']['surface']};",
         f"$brutal-bg-surface-alt: {t['bg']['surfaceAlt']};",
@@ -128,7 +131,7 @@ def metacity_constants(data: dict, mode: str) -> list[tuple[str, str]]:
     black = data["primitives"]["color"]["black"]["pure"]
 
     if mode == "light":
-        wm_bg_focused = yellow
+        wm_bg_focused = t["bg"]["surfaceAlt"]
         title_focused = black
         wm_bg_unfocused = t["bg"]["canvas"]
         title_unfocused = t["fg"]["muted"]
@@ -173,6 +176,7 @@ def metacity_constants(data: dict, mode: str) -> list[tuple[str, str]]:
         ("C_wm_bg_unfocused", wm_bg_unfocused),
         ("C_wm_border_focused", border_focused),
         ("C_wm_border_unfocused", border_unfocused),
+        ("C_wm_accent", yellow),
         ("C_btn_bg", btn_bg),
         ("C_btn_bg_hover", btn_bg_hover),
         ("C_btn_bg_active", btn_bg_active),
@@ -183,6 +187,9 @@ def metacity_constants(data: dict, mode: str) -> list[tuple[str, str]]:
         ("C_close_bg", close_bg),
         ("C_close_bg_hover", close_bg_hover),
         ("C_close_fg", close_fg),
+        ("C_min_bg", yellow),
+        ("C_max_bg", t["status"]["success"]),
+        ("C_max_fg", "#FFFFFF" if mode == "light" else black),
     ]
 
 
@@ -229,6 +236,10 @@ def render_button_draw_ops() -> str:
                     bg, fg = "C_close_bg", "C_close_fg"
                 elif state == "focused_prelight":
                     bg, fg = "C_close_bg_hover", "C_btn_fg_hover"
+            elif fn == "minimize" and state == "focused":
+                bg, fg = "C_min_bg", "C_btn_fg_hover"
+            elif fn == "maximize" and state == "focused":
+                bg, fg = "C_max_bg", "C_max_fg"
             shadow_rect = (
                 f'  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>\n'
                 if with_shadow
@@ -388,6 +399,7 @@ def render_metacity_xml(data: dict, mode: str) -> str:
 
 <draw_ops name="titlebar_focused">
   <rectangle color="C_wm_bg_focused" x="0" y="0" width="width" height="height" filled="true"/>
+  <rectangle color="C_wm_accent" x="0" y="0" width="width" height="4" filled="true"/>
   <rectangle color="C_wm_border_focused" x="0" y="height - 2" width="width" height="2" filled="true"/>
 </draw_ops>
 
@@ -617,6 +629,69 @@ def validate_gtk4_css(css_path: Path) -> list[str]:
     return errors
 
 
+def render_plank_theme(mode: str) -> str:
+    """Render a macOS-inspired translucent glass Plank dock theme (zero Neo-Brutalist styling)."""
+    if mode == "light":
+        outer_stroke = "0;;0;;0;;42"
+        inner_stroke = "255;;255;;255;;185"
+        fill_start = "248;;248;;250;;204"
+        fill_end = "232;;234;;238;;214"
+    else:
+        outer_stroke = "0;;0;;0;;150"
+        inner_stroke = "255;;255;;255;;46"
+        fill_start = "40;;40;;44;;214"
+        fill_end = "24;;24;;28;;226"
+
+    return (
+        f"# Auto-generated macOS-style translucent dock theme ({mode}) — do not edit manually.\n\n"
+        "[PlankTheme]\n"
+        "TopRoundness=14\n"
+        "BottomRoundness=14\n"
+        "LineWidth=1\n"
+        f"OuterStrokeColor={outer_stroke}\n"
+        f"FillStartColor={fill_start}\n"
+        f"FillEndColor={fill_end}\n"
+        f"InnerStrokeColor={inner_stroke}\n\n"
+        "[PlankDockTheme]\n"
+        "HorizPadding=2.5\n"
+        "TopPadding=2.0\n"
+        "BottomPadding=3.5\n"
+        "ItemPadding=2.5\n"
+        "IndicatorSize=5\n"
+        "IconShadowSize=2\n"
+        "UrgentBounceHeight=1.35\n"
+        "LaunchBounceHeight=0.625\n"
+        "FadeOpacity=0\n"
+        "ClickTime=240\n"
+        "UrgentBounceTime=550\n"
+        "LaunchBounceTime=550\n"
+        "ActiveTime=260\n"
+        "SlideTime=260\n"
+        "FadeTime=220\n"
+        "HideTime=240\n"
+        "GlowSize=24\n"
+        "GlowTime=8000\n"
+        "GlowPulseTime=1800\n"
+        "UrgentHueShift=120\n"
+        "ItemMoveTime=320\n"
+        "CascadeHide=true\n"
+        "BadgeColor=0;;122;;255;;235\n"
+    )
+
+
+def validate_plank_theme(theme_path: Path) -> list[str]:
+    if not theme_path.is_file():
+        return [f"Missing Plank theme file: {theme_path}"]
+    text = theme_path.read_text(encoding="utf-8")
+    errors: list[str] = []
+    for required in ("[PlankTheme]", "[PlankDockTheme]", "TopRoundness=14", "BottomRoundness=14", "BottomPadding=3.5"):
+        if required not in text:
+            errors.append(f"{theme_path}: missing required dock setting '{required}'")
+    if "255;;230;;0" in text or "#FFE600" in text:
+        errors.append(f"{theme_path}: unexpected Neo-Brutalist yellow in macOS dock theme")
+    return errors
+
+
 def compile_scss(scss_path: Path, css_path: Path) -> list[str]:
     proc = subprocess.run(["sassc", "-t", "compressed", str(scss_path), str(css_path)], capture_output=True, text=True)
     if proc.returncode != 0:
@@ -638,19 +713,22 @@ def main() -> int:
         m_dir = METACITY_DIR / mode
         g3_dir = GTK3_DIR / mode
         g4_dir = GTK4_DIR / mode
+        p_dir = PLANK_DIR / mode
 
         tokens_scss = render_tokens_scss(data, mode)
         svgs = render_cinnamon_svgs(data, mode)
         metacity_xml = render_metacity_xml(data, mode)
+        plank_theme = render_plank_theme(mode)
 
         if args.write:
-            for d in (a_dir, m_dir, g3_dir, g4_dir):
+            for d in (a_dir, m_dir, g3_dir, g4_dir, p_dir):
                 d.mkdir(parents=True, exist_ok=True)
             for d in (c_dir, g3_dir, g4_dir):
                 (d / "_tokens.scss").write_text(tokens_scss, encoding="utf-8")
             for name, content in svgs.items():
                 (a_dir / name).write_text(content, encoding="utf-8")
             (m_dir / "metacity-theme-3.xml").write_text(metacity_xml, encoding="utf-8")
+            (p_dir / "dock.theme").write_text(plank_theme, encoding="utf-8")
 
             errors.extend(compile_scss(c_dir / "cinnamon.scss", c_dir / "cinnamon.css"))
             errors.extend(compile_scss(g3_dir / "gtk.scss", g3_dir / "gtk.css"))
@@ -661,8 +739,10 @@ def main() -> int:
                     errors.append(f"Stale file: {d / '_tokens.scss'}")
             if (m_dir / "metacity-theme-3.xml").read_text(encoding="utf-8") != metacity_xml:
                 errors.append(f"Stale file: {m_dir / 'metacity-theme-3.xml'}")
+            if not (p_dir / "dock.theme").exists() or (p_dir / "dock.theme").read_text(encoding="utf-8") != plank_theme:
+                errors.append(f"Stale file: {p_dir / 'dock.theme'}")
 
-        # Validate SVGs, Metacity XML, Cinnamon CSS, GTK 3 CSS, and GTK 4 CSS
+        # Validate SVGs, Metacity XML, Cinnamon CSS, GTK 3 CSS, GTK 4 CSS, and Plank Dock theme
         for name in svgs:
             svg_path = a_dir / name
             proc = subprocess.run(["xmllint", "--noout", str(svg_path)], capture_output=True, text=True)
@@ -673,6 +753,7 @@ def main() -> int:
         errors.extend(validate_css_common(c_dir / "cinnamon.css"))
         errors.extend(validate_gtk3_css(g3_dir / "gtk.css"))
         errors.extend(validate_gtk4_css(g4_dir / "gtk.css"))
+        errors.extend(validate_plank_theme(p_dir / "dock.theme"))
 
     if errors:
         for err in errors:

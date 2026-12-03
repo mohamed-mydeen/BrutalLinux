@@ -8,12 +8,12 @@
       <rect x="48" width="48" height="96" fill="#000000"/>
     </pattern>
   </defs>
-  <rect width="3840" height="2160" fill="#FFFDF5"/>
+  <rect width="3840" height="2160" fill="#EFECE1"/>
   <rect width="3840" height="2160" fill="url(#tech-grid-light)"/>
   <rect x="72" y="72" width="3696" height="2016" fill="none" stroke="#000000" stroke-width="10"/>
   <rect x="160" y="160" width="680" height="96" fill="url(#hazard-light)" stroke="#000000" stroke-width="10"/>
   <rect x="3020" y="1820" width="660" height="180" fill="#000000"/>
-  <rect x="3000" y="1800" width="660" height="180" fill="#F5F2E6" stroke="#000000" stroke-width="10"/>
+  <rect x="3000" y="1800" width="660" height="180" fill="#E5E1D3" stroke="#000000" stroke-width="10"/>
   <rect x="3040" y="1840" width="120" height="100" fill="#FFE600" stroke="#000000" stroke-width="8"/>
   <rect x="3200" y="1860" width="400" height="24" fill="#000000"/>
   <rect x="3200" y="1910" width="280" height="24" fill="#000000"/>

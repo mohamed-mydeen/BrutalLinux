@@ -462,7 +462,7 @@ def render_wallpaper_4k_png(svg_path: Path, png_path: Path) -> None:
         method=Image.Quantize.FASTOCTREE,
         dither=Image.Dither.NONE,
     )
-    quantized.save(png_path, format="PNG", optimize=True)
+    quantized.convert("RGB").save(png_path, format="PNG", optimize=True)
 
 
 def validate_wallpapers(wallpapers: dict[str, str]) -> list[str]:

@@ -94,5 +94,29 @@ assertEq(QuickSettingsHelper.parseMuteState("Mute: no\n"), false, "parse mute no
 assertEq(QuickSettingsHelper.parseWifiEnabled("enabled\n"), true, "parse wifi enabled");
 assertEq(QuickSettingsHelper.parseWifiEnabled("disabled\n"), false, "parse wifi disabled");
 assertEq(QuickSettingsHelper.parseWifiEnabled("unknown"), null, "invalid wifi returns null");
+assertEq(QuickSettingsHelper.parseActiveWifiSsid("no:Other\nyes:Home_2.4\n"), "Home_2.4", "parse active wifi ssid");
+assertEq(QuickSettingsHelper.parseActiveWifiSsid("no:Other\n"), null, "inactive wifi ssid null");
+assertEq(QuickSettingsHelper.parseBluetoothPowered("Controller 00:11\n\tPowered: yes\n"), true, "parse bt powered yes");
+assertEq(QuickSettingsHelper.parseBluetoothPowered("Controller 00:11\n\tPowered: no\n"), false, "parse bt powered no");
+assertEq(QuickSettingsHelper.parseBluetoothPowered("No default controller available"), null, "missing bt controller null");
+assertEq(QuickSettingsHelper.parseMonitorCount("Monitors: 2\n 0: +*eDP-1\n 1: HDMI-1\n"), 2, "parse monitor count");
+assertEq(QuickSettingsHelper.buildBluetoothPowerArgs(true).join(" "), "bluetoothctl power on", "bt on argv");
+assertEq(QuickSettingsHelper.buildBluetoothPowerArgs(false).join(" "), "bluetoothctl power off", "bt off argv");
+assertEq(QuickSettingsHelper.buildDisplaySettingsArgs().join(" "), "cinnamon-settings display", "display settings argv");
+assertEq(QuickSettingsHelper.buildSoundSettingsArgs().join(" "), "cinnamon-settings sound", "sound settings argv");
+assertEq(QuickSettingsHelper.formatMediaTitle(""), "Music", "empty media fallback");
+assertEq(QuickSettingsHelper.formatMediaTitle("Long Song Title Exceeding Limit"), "Long Song Title Exceeding…", "truncate long title");
+
+// 6. Verify zero Neo-Brutalist styling and all 6 accent presets in Control Center
+const qsCss = readText(`${appletDir}/stylesheet.css`);
+assert(!qsCss.includes("#FFE600"), "quick settings stylesheet must not contain Neo-Brutalist yellow");
+assert(qsCss.includes(".menu.macos-cc-menu"), "quick settings stylesheet must define macos-cc-menu");
+const schema = JSON.parse(readText(`${appletDir}/settings-schema.json`));
+assertEq(schema.accentPreset.default, "sea-blue", "default accent preset is sea-blue");
+for (const preset of ["sea-blue", "lavender", "mint-green", "rose-pink", "amber", "graphite"]) {
+    assertEq(QuickSettingsHelper.normalizeAccentPreset(preset), preset, `valid preset ${preset}`);
+    assert(qsCss.includes(`.macos-cc-palette-${preset}`), `stylesheet defines ${preset}`);
+}
+assertEq(QuickSettingsHelper.normalizeAccentPreset("invalid"), "sea-blue", "invalid preset falls back to sea-blue");
 
 print("OK: BRUTALinux Quick Settings tests passed.");

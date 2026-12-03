@@ -4,13 +4,13 @@
       <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#E5E1D3" stroke-width="3"/>
     </pattern>
   </defs>
-  <rect width="3840" height="2160" fill="#FFFDF5"/>
+  <rect width="3840" height="2160" fill="#EFECE1"/>
   <rect width="3840" height="2160" fill="url(#grid-light)"/>
   <rect x="260" y="260" width="960" height="540" fill="#000000"/>
   <rect x="220" y="220" width="960" height="540" fill="#FFE600" stroke="#000000" stroke-width="12"/>
   <rect x="300" y="300" width="220" height="60" fill="#000000"/>
   <rect x="2520" y="1280" width="1040" height="620" fill="#000000"/>
-  <rect x="2480" y="1240" width="1040" height="620" fill="#FFFFFF" stroke="#000000" stroke-width="12"/>
+  <rect x="2480" y="1240" width="1040" height="620" fill="#FFFDF5" stroke="#000000" stroke-width="12"/>
   <rect x="2560" y="1320" width="420" height="140" fill="#FFE600" stroke="#000000" stroke-width="8"/>
   <rect x="1480" y="760" width="880" height="640" fill="#000000"/>
   <rect x="1440" y="720" width="880" height="640" fill="#000000" stroke="#000000" stroke-width="12"/>

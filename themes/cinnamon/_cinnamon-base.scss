@@ -1,4 +1,4 @@
-// BRUTALinux — Shared Neo-Brutalist Cinnamon Stylesheet
+// BRUTALinux — Shared macOS + iOS + Neo-Brutalist Cinnamon Stylesheet
 // Expects theme variables from _tokens.scss (generated from tokens/tokens.json).
 
 stage {
@@ -18,20 +18,22 @@ stage {
 .modal-dialog-button-box .modal-dialog-button,
 .notification-button,
 .notification-icon-button,
+#traycontainer #notification .notification-button,
+#traycontainer #notification .notification-icon-button,
 .popup-menu #notification .notification-button,
 .popup-menu #notification .notification-icon-button {
   min-height: 22px;
-  padding: 6px 20px;
+  padding: 6px 16px;
   transition-duration: 0;
   font-weight: bold;
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface;
+  background-color: $brutal-bg-surface-alt;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   box-shadow: $brutal-shadow-sm;
 
   &:focus {
-    background-color: $brutal-bg-surface-alt;
+    background-color: $brutal-bg-surface;
     border-color: $brutal-focus-ring;
     box-shadow: $brutal-shadow-md;
   }
@@ -64,18 +66,19 @@ stage {
 
 #appmenu-search-entry,
 #menu-search-entry,
+#traycontainer #notification StEntry,
 .popup-menu #notification StEntry,
 .run-dialog-entry {
-  padding: 8px 10px;
+  padding: 8px 12px;
   caret-size: 2px;
   caret-color: $brutal-fg-primary;
   selection-background-color: $brutal-bg-accent;
   selected-color: $brutal-fg-on-accent;
   transition-duration: 0;
   font-weight: bold;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface;
+  background-color: $brutal-bg-canvas;
   border: $brutal-border-sm solid $brutal-border-primary;
   box-shadow: $brutal-shadow-sm;
 
@@ -106,9 +109,9 @@ stage {
   caret-color: $brutal-fg-primary;
   selection-background-color: $brutal-bg-accent;
   selected-color: $brutal-fg-on-accent;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface-alt;
+  background-color: $brutal-bg-canvas;
   border: $brutal-border-sm solid $brutal-border-primary;
 
   &:focus {
@@ -122,11 +125,11 @@ stage {
 // ---------------------------------------------------------------------------
 
 StScrollView.vfade {
-  -st-vfade-offset: 0px;
+  -st-vfade-offset: 24px;
 }
 
 StScrollView.hfade {
-  -st-hfade-offset: 0px;
+  -st-hfade-offset: 24px;
 }
 
 StScrollBar {
@@ -140,12 +143,12 @@ StScrollBar {
   StBin#trough {
     background-color: $brutal-bg-surface-alt;
     border: 1px solid $brutal-border-subtle;
-    border-radius: $brutal-radius-none;
+    border-radius: $brutal-radius-sm;
   }
 
   StButton#vhandle,
   StButton#hhandle {
-    border-radius: $brutal-radius-none;
+    border-radius: $brutal-radius-sm;
     background-color: $brutal-fg-muted;
     border: 1px solid $brutal-border-primary;
     margin: 0px;
@@ -173,7 +176,7 @@ StScrollBar {
   -slider-active-background-color: $brutal-bg-accent;
   -slider-active-border-color: $brutal-border-primary;
   -slider-border-width: 2px;
-  -slider-handle-radius: 0.5em;
+  -slider-handle-radius: 0.55em;
   height: 1.1em;
   min-width: 15em;
   border: 0 solid transparent;
@@ -193,6 +196,7 @@ StScrollBar {
 
 .check-box StLabel {
   font-weight: bold;
+  color: $brutal-fg-primary;
 }
 
 .check-box StBin {
@@ -222,6 +226,7 @@ StScrollBar {
 .radiobutton StLabel {
   padding-top: 2px;
   font-weight: bold;
+  color: $brutal-fg-primary;
 }
 
 .radiobutton StBin {
@@ -274,7 +279,7 @@ StScrollBar {
 
 #Tooltip {
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   padding: 6px 12px;
   background-color: $brutal-bg-accent;
   color: $brutal-fg-on-accent;
@@ -287,7 +292,7 @@ StScrollBar {
 #LookingGlassDialog {
   color: $brutal-fg-primary;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   background-color: $brutal-bg-surface;
   spacing: 6px;
   padding: 10px;
@@ -295,15 +300,20 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// Menus & Popups
+// Menus & Popups (iOS Control Center + Neo-Brutalist Cards)
 // ---------------------------------------------------------------------------
 
 .menu {
   color: $brutal-fg-primary;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   background-color: $brutal-bg-surface;
   box-shadow: $brutal-shadow-lg;
+  margin: 0 12px;
+
+  &.appmenu-background {
+    margin: 0;
+  }
 }
 
 .popup-sub-menu {
@@ -329,15 +339,29 @@ StScrollBar {
   padding: 0.5em 1.5em;
   spacing: 0.9em;
   font-weight: bold;
+  color: $brutal-fg-primary;
+  border-radius: $brutal-radius-sm;
+
+  StLabel {
+    color: $brutal-fg-primary;
+  }
 
   &:active {
     color: $brutal-fg-on-accent;
     background-color: $brutal-bg-accent;
+
+    StLabel {
+      color: $brutal-fg-on-accent;
+    }
   }
 
   &:insensitive {
     color: $brutal-fg-muted;
     background: none;
+
+    StLabel {
+      color: $brutal-fg-muted;
+    }
   }
 }
 
@@ -355,7 +379,7 @@ StScrollBar {
 }
 
 .popup-menu-boxpointer {
-  -arrow-border-radius: 0px;
+  -arrow-border-radius: 10px;
   -arrow-background-color: $brutal-bg-surface;
   -arrow-border-width: 3px;
   -arrow-border-color: $brutal-border-primary;
@@ -367,7 +391,7 @@ StScrollBar {
 .popup-combo-menu {
   color: $brutal-fg-primary;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   background-color: $brutal-bg-surface;
   box-shadow: $brutal-shadow-md;
   padding: 0.75em 0;
@@ -380,8 +404,8 @@ StScrollBar {
 
 .popup-separator-menu-item {
   -gradient-height: 2px;
-  -gradient-start: $brutal-border-primary;
-  -gradient-end: $brutal-border-primary;
+  -gradient-start: $brutal-border-subtle;
+  -gradient-end: $brutal-border-subtle;
   -margin-horizontal: 0;
   height: 2px;
 }
@@ -397,12 +421,12 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// Panel & Applets
+// macOS-Inspired Top Menu Bar & Bottom Dock
 // ---------------------------------------------------------------------------
 
 #panel {
   font-weight: bold;
-  height: 40px;
+  height: 32px;
   width: 36px;
   color: $brutal-fg-primary;
   background-color: $brutal-bg-canvas;
@@ -415,10 +439,13 @@ StScrollBar {
 }
 
 .panel-top {
-  border-bottom: $brutal-border-md solid $brutal-border-primary;
+  height: 32px;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
 }
 
 .panel-bottom {
+  height: 48px;
+  background-color: $brutal-bg-surface;
   border-top: $brutal-border-md solid $brutal-border-primary;
 }
 
@@ -477,31 +504,46 @@ StScrollBar {
 
 .applet-separator-line {
   width: 2px;
-  background-color: $brutal-border-primary;
+  background-color: $brutal-border-subtle;
 }
 
 .applet-box {
   padding: 0 8px;
-  spacing: 4px;
+  spacing: 5px;
   color: $brutal-fg-primary;
   font-weight: bold;
   border: 2px solid transparent;
+  border-radius: $brutal-radius-sm;
   transition-duration: 0;
+
+  .applet-label {
+    color: $brutal-fg-primary;
+    font-weight: bold;
+  }
 
   &:hover {
     color: $brutal-fg-on-accent;
     background-color: $brutal-bg-accent;
     border-color: $brutal-border-primary;
+
+    .applet-label {
+      color: $brutal-fg-on-accent;
+    }
   }
 
   &:checked {
     color: $brutal-fg-on-inverse;
     background-color: $brutal-bg-inverse;
     border-color: $brutal-border-primary;
+
+    .applet-label {
+      color: $brutal-fg-on-inverse;
+    }
   }
 }
 
 .applet-label {
+  color: $brutal-fg-primary;
   font-weight: bold;
 }
 
@@ -510,29 +552,38 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// Window List & Grouped Window List
+// Dock & Window List
 // ---------------------------------------------------------------------------
 
 .window-list-box,
 .grouped-window-list-box {
-  spacing: 4px;
-  padding: 3px 4px;
+  spacing: 6px;
+  padding: 4px 8px;
 }
 
 .window-list-item-box,
 .grouped-window-list-item-box {
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface;
+  background-color: $brutal-bg-surface-alt;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
-  padding: 0 8px;
+  border-radius: $brutal-radius-sm;
+  padding: 2px 10px;
   spacing: 6px;
   font-weight: bold;
   transition-duration: 0;
 
+  StLabel {
+    color: $brutal-fg-primary;
+  }
+
   &:hover {
     color: $brutal-fg-on-accent;
     background-color: $brutal-bg-accent;
+    box-shadow: $brutal-shadow-sm;
+
+    StLabel {
+      color: $brutal-fg-on-accent;
+    }
   }
 
   &:active,
@@ -542,6 +593,10 @@ StScrollBar {
     background-color: $brutal-bg-accent;
     border-color: $brutal-border-primary;
     box-shadow: $brutal-shadow-sm;
+
+    StLabel {
+      color: $brutal-fg-on-accent;
+    }
   }
 }
 
@@ -553,7 +608,7 @@ StScrollBar {
 }
 
 .grouped-window-list-badge {
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   background-color: $brutal-bg-inverse;
   color: $brutal-fg-on-inverse;
   border: 1px solid $brutal-border-primary;
@@ -570,12 +625,13 @@ StScrollBar {
   color: $brutal-fg-primary;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   padding: 8px;
   box-shadow: $brutal-shadow-md;
 }
 
 .grouped-window-list-thumbnail-label {
+  color: $brutal-fg-primary;
   font-weight: bold;
   padding-top: 4px;
 }
@@ -585,31 +641,166 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// Application Menu
+// Application Menu (Cinnamon 6.6.4 .appmenu-* + Legacy .menu-*)
 // ---------------------------------------------------------------------------
 
-.menu-favorites-box {
-  padding: 8px;
-  border: $brutal-border-sm solid $brutal-border-primary;
-  background-color: $brutal-bg-surface-alt;
+.appmenu-background .popup-menu-content {
+  padding: 0;
 }
 
+.appmenu-main-box {
+  spacing: 10px;
+}
+
+.appmenu-right-box {
+  spacing: 6px;
+  padding: 12px;
+}
+
+.appmenu-categories-applications-box {
+  spacing: 12px;
+}
+
+.appmenu-applications-box {
+  padding-right: 6px;
+}
+
+.appmenu-search-box {
+  spacing: 8px;
+}
+
+.appmenu-sidebar {
+  padding: 14px 0;
+  background-color: $brutal-bg-surface-alt;
+  border-radius: $brutal-radius-md 0 0 $brutal-radius-md;
+  border-right: $brutal-border-sm solid $brutal-border-primary;
+  spacing: 6px;
+}
+
+.appmenu-system-box {
+  spacing: 10px;
+}
+
+.appmenu-sidebar-button,
+.appmenu-category-button,
+.appmenu-application-button,
 .menu-favorites-button,
 .menu-places-button,
 .menu-category-button,
 .menu-application-button {
   padding: 7px 10px;
+  spacing: 6px;
   border: 2px solid transparent;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
+  color: $brutal-fg-primary;
   font-weight: bold;
 
-  &:hover,
-  &-selected {
+  StLabel,
+  .appmenu-application-button-label,
+  .appmenu-category-button-label,
+  .menu-application-button-label,
+  .menu-category-button-label {
+    color: $brutal-fg-primary;
+  }
+
+  .appmenu-application-button-description {
+    color: $brutal-fg-secondary;
+    font-weight: normal;
+    font-size: 0.85em;
+  }
+
+  &:hover {
     color: $brutal-fg-on-accent;
     background-color: $brutal-bg-accent;
     border: $brutal-border-sm solid $brutal-border-primary;
     box-shadow: $brutal-shadow-sm;
+
+    StLabel,
+    .appmenu-application-button-label,
+    .appmenu-application-button-description,
+    .appmenu-category-button-label,
+    .menu-application-button-label,
+    .menu-category-button-label {
+      color: $brutal-fg-on-accent;
+    }
   }
+}
+
+.appmenu-category-button-selected,
+.appmenu-application-button-selected,
+.menu-category-button-selected,
+.menu-application-button-selected {
+  padding: 7px 10px;
+  spacing: 6px;
+  border-radius: $brutal-radius-sm;
+  color: $brutal-fg-on-accent;
+  background-color: $brutal-bg-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  box-shadow: $brutal-shadow-sm;
+  font-weight: bold;
+
+  StLabel,
+  .appmenu-application-button-label,
+  .appmenu-application-button-description,
+  .appmenu-category-button-label,
+  .menu-application-button-label,
+  .menu-category-button-label {
+    color: $brutal-fg-on-accent;
+  }
+}
+
+.appmenu-category-button-greyed,
+.menu-category-button-greyed {
+  padding: 7px 10px;
+  spacing: 6px;
+  color: $brutal-fg-muted;
+  font-style: italic;
+  border: 2px solid transparent;
+
+  StLabel {
+    color: $brutal-fg-muted;
+  }
+
+  StIcon {
+    opacity: 0.6;
+  }
+}
+
+.appmenu-system-button {
+  padding: 8px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  box-shadow: $brutal-shadow-sm;
+
+  &:hover {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+
+  &-shutdown {
+    color: $brutal-fg-on-danger;
+    background-color: $brutal-status-danger;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+.appmenu-search-entry-icon,
+.menu-search-entry-icon {
+  icon-size: 1em;
+  color: $brutal-fg-primary;
+}
+
+.menu-favorites-box {
+  padding: 8px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
+  background-color: $brutal-bg-surface-alt;
 }
 
 .menu-applications-inner-box,
@@ -625,12 +816,13 @@ StScrollBar {
 }
 
 .menu-selected-app-title {
+  color: $brutal-fg-primary;
   font-weight: bold;
 }
 
 .menu-selected-app-description {
   font-size: 0.9em;
-  color: $brutal-fg-muted;
+  color: $brutal-fg-secondary;
 }
 
 .menu-search-box:ltr,
@@ -658,6 +850,7 @@ StScrollBar {
   padding: 10px;
   background-color: $brutal-bg-surface-alt;
   border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
 }
 
 .calendar-events-date-label,
@@ -673,6 +866,7 @@ StScrollBar {
   width: 20px;
   height: 20px;
   border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
   background-color: $brutal-bg-surface;
 
   &:hover {
@@ -686,7 +880,9 @@ StScrollBar {
   text-align: center;
   width: 2.3em;
   height: 2.3em;
+  color: $brutal-fg-primary;
   border: 1px solid $brutal-border-subtle;
+  border-radius: $brutal-radius-sm;
 }
 
 .calendar-day-heading {
@@ -707,6 +903,7 @@ StScrollBar {
 
 .calendar-event-button {
   border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
   background-color: $brutal-bg-surface;
   padding: 6px;
 
@@ -728,21 +925,101 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// Notifications, OSD & Modal Dialogs
+// Notifications (Original Mint Layout Preserved + Neo-Brutalist Styling)
 // ---------------------------------------------------------------------------
 
-.notification,
 #notification {
   font-size: 1em;
-  padding: 12px;
-  spacing-rows: 8px;
+  padding: 13px;
+  spacing-rows: 10px;
   spacing-columns: 10px;
-  border-radius: $brutal-radius-none;
+  margin-from-right-edge-of-screen: 24px;
+  width: 34em;
+  border-radius: $brutal-radius-md;
   border: $brutal-border-md solid $brutal-border-primary;
   background-color: $brutal-bg-surface;
   color: $brutal-fg-primary;
-  box-shadow: $brutal-shadow-lg;
+  box-shadow: $brutal-shadow-md;
+
+  &.multi-line-notification {
+    padding-bottom: 13px;
+    color: $brutal-fg-primary;
+  }
+
+  #traycontainer &,
+  .popup-menu & {
+    width: 27em;
+    min-width: 24em;
+    box-shadow: $brutal-shadow-sm;
+    padding: 10px 12px;
+
+    .notification-button,
+    .notification-icon-button {
+      padding: 5px;
+    }
+  }
 }
+
+#traycontainer {
+  min-width: 34em;
+  width: 34em;
+
+  StScrollView {
+    max-height: 26em;
+    padding-right: 4px;
+  }
+}
+
+#notification-scrollview {
+  max-height: 10em;
+
+  > .top-shadow,
+  > .bottom-shadow {
+    height: 1em;
+  }
+
+  &:ltr > StScrollBar {
+    padding-left: 6px;
+  }
+
+  &:rtl > StScrollBar {
+    padding-right: 6px;
+  }
+}
+
+#notification-body {
+  spacing: 5px;
+}
+
+#notification-actions {
+  spacing: 10px;
+}
+
+.notification-with-image {
+  min-height: 159px;
+  color: $brutal-fg-primary;
+}
+
+.notification-button,
+.notification-icon-button {
+  padding: 5px;
+}
+
+.notification-icon-button > StIcon {
+  icon-size: 32px;
+}
+
+.notification-applet-padding {
+  padding: 0.45em 0.6em;
+}
+
+.notification-applet-container {
+  max-height: 100px;
+}
+
+// ---------------------------------------------------------------------------
+// OSD & Modal Dialogs
+// ---------------------------------------------------------------------------
 
 .osd-window,
 .info-osd,
@@ -752,7 +1029,7 @@ StScrollBar {
   color: $brutal-fg-primary;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   font-weight: bold;
   box-shadow: $brutal-shadow-lg;
 }
@@ -761,7 +1038,7 @@ StScrollBar {
   color: $brutal-fg-primary;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   padding: 20px;
   box-shadow: $brutal-shadow-lg;
 }
@@ -775,11 +1052,12 @@ StScrollBar {
   padding: 18px 22px;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   box-shadow: $brutal-shadow-lg;
 }
 
 .run-dialog-label {
+  color: $brutal-fg-primary;
   font-weight: bold;
   padding-bottom: 6px;
 }
@@ -797,14 +1075,14 @@ StScrollBar {
   color: $brutal-fg-primary;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   padding: 16px;
   box-shadow: $brutal-shadow-lg;
 
   .item-box {
     padding: 8px;
     border: 2px solid transparent;
-    border-radius: $brutal-radius-none;
+    border-radius: $brutal-radius-sm;
 
     &:selected {
       color: $brutal-fg-on-accent;
@@ -823,7 +1101,7 @@ StScrollBar {
   background-color: $brutal-bg-accent;
   color: $brutal-fg-on-accent;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   padding: 4px 10px;
   font-weight: bold;
   box-shadow: $brutal-shadow-sm;
@@ -831,7 +1109,7 @@ StScrollBar {
 
 .window-border {
   border: $brutal-border-lg solid $brutal-border-accent;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   background-color: rgba(255, 230, 0, 0.12);
 }
 
@@ -842,7 +1120,7 @@ StScrollBar {
 .workspace-add-button {
   border: $brutal-border-md solid $brutal-border-primary;
   background-color: $brutal-bg-surface;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   width: 38px;
   height: 64px;
   box-shadow: $brutal-shadow-sm;
@@ -855,7 +1133,7 @@ StScrollBar {
 .expo-workspaces-name-entry,
 .expo-workspaces-name-entry#selected {
   padding: 6px 12px;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   color: $brutal-fg-on-accent;
   background-color: $brutal-bg-accent;
   border: $brutal-border-sm solid $brutal-border-primary;
@@ -864,28 +1142,35 @@ StScrollBar {
 }
 
 // ---------------------------------------------------------------------------
-// BRUTALinux Optional Applets (Light & Dark Token Parity)
+// BRUTALinux Optional Applets (iOS Control Center + Neo-Brutalist Cards)
 // ---------------------------------------------------------------------------
 
-.brutal-clipboard-header,
-.brutal-qs-header {
+.brutal-clipboard-header {
   background-color: $brutal-bg-accent;
   color: $brutal-fg-on-accent;
   font-weight: bold;
   border-bottom: $brutal-border-sm solid $brutal-border-primary;
-  padding: 6px 12px;
+  padding: 8px 12px;
 }
 
-.brutal-clipboard-item,
-.brutal-qs-shortcut {
+.brutal-clipboard-item {
   font-weight: bold;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
+  color: $brutal-fg-primary;
   transition-duration: 0;
+
+  StLabel {
+    color: $brutal-fg-primary;
+  }
 
   &:hover,
   &:active {
     background-color: $brutal-bg-accent;
     color: $brutal-fg-on-accent;
+
+    StLabel {
+      color: $brutal-fg-on-accent;
+    }
   }
 }
 
@@ -899,19 +1184,19 @@ StScrollBar {
   color: $brutal-fg-on-danger;
   font-weight: bold;
   border-top: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
+
+  StLabel {
+    color: $brutal-fg-on-danger;
+  }
 
   &:hover,
   &:active {
     background-color: $brutal-bg-accent;
     color: $brutal-fg-on-accent;
+
+    StLabel {
+      color: $brutal-fg-on-accent;
+    }
   }
-}
-
-.brutal-qs-label {
-  color: $brutal-fg-primary;
-  font-weight: bold;
-}
-
-.brutal-qs-shortcut {
-  border-top: $brutal-border-sm solid $brutal-border-primary;
 }

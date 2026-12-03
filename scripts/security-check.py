@@ -73,11 +73,15 @@ def main() -> int:
     )
     errors.extend(run_suite(["python3", "tests/test_installer.py"]))
 
-    for applet in ("brutal-clipboard@brutalinux", "brutal-quick-settings@brutalinux"):
-        css_path = ROOT / "applets" / applet / "stylesheet.css"
-        css_text = css_path.read_text(encoding="utf-8")
-        if css_text.count("{") != css_text.count("}") or "#FFE600" not in css_text:
-            errors.append(f"Invalid applet stylesheet: {css_path.relative_to(ROOT)}")
+    clipboard_css = ROOT / "applets" / "brutal-clipboard@brutalinux" / "stylesheet.css"
+    clipboard_text = clipboard_css.read_text(encoding="utf-8")
+    if clipboard_text.count("{") != clipboard_text.count("}") or "#FFE600" not in clipboard_text:
+        errors.append(f"Invalid applet stylesheet: {clipboard_css.relative_to(ROOT)}")
+
+    qs_css = ROOT / "applets" / "brutal-quick-settings@brutalinux" / "stylesheet.css"
+    qs_text = qs_css.read_text(encoding="utf-8")
+    if qs_text.count("{") != qs_text.count("}") or "#FFE600" in qs_text:
+        errors.append(f"Invalid macOS Control Center stylesheet: {qs_css.relative_to(ROOT)}")
 
     if errors:
         for err in errors:

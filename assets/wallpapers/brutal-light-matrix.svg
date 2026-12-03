@@ -1,52 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
-  <rect width="3840" height="2160" fill="#FFFDF5"/>
-  <rect x="240" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="670" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1100" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect width="3840" height="2160" fill="#EFECE1"/>
+  <rect x="240" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="670" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1100" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="1548" y="218" width="340" height="280" fill="#000000"/>
   <rect x="1530" y="200" width="340" height="280" fill="#000000" stroke="#000000" stroke-width="10"/>
-  <rect x="1960" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="2390" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="2820" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="3250" y="200" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="240" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="1960" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="2390" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="2820" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="3250" y="200" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="240" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="692" y="582" width="340" height="280" fill="#000000"/>
   <rect x="670" y="560" width="340" height="280" fill="#FFE600" stroke="#000000" stroke-width="10"/>
-  <rect x="1100" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1530" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1960" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="2390" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="1100" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1530" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1960" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="2390" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="2838" y="578" width="340" height="280" fill="#000000"/>
   <rect x="2820" y="560" width="340" height="280" fill="#000000" stroke="#000000" stroke-width="10"/>
-  <rect x="3250" y="560" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="240" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="3250" y="560" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="240" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="688" y="938" width="340" height="280" fill="#000000"/>
   <rect x="670" y="920" width="340" height="280" fill="#000000" stroke="#000000" stroke-width="10"/>
-  <rect x="1100" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1530" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="1100" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1530" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="1982" y="942" width="340" height="280" fill="#000000"/>
   <rect x="1960" y="920" width="340" height="280" fill="#FFE600" stroke="#000000" stroke-width="10"/>
-  <rect x="2390" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="2820" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="3250" y="920" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="240" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="670" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="2390" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="2820" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="3250" y="920" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="240" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="670" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="1122" y="1302" width="340" height="280" fill="#000000"/>
   <rect x="1100" y="1280" width="340" height="280" fill="#FFE600" stroke="#000000" stroke-width="10"/>
-  <rect x="1530" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1960" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="1530" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1960" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="2408" y="1298" width="340" height="280" fill="#000000"/>
   <rect x="2390" y="1280" width="340" height="280" fill="#000000" stroke="#000000" stroke-width="10"/>
-  <rect x="2820" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="3250" y="1280" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="240" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="670" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="2820" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="3250" y="1280" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="240" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="670" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="1118" y="1658" width="340" height="280" fill="#000000"/>
   <rect x="1100" y="1640" width="340" height="280" fill="#000000" stroke="#000000" stroke-width="10"/>
-  <rect x="1530" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="1960" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
-  <rect x="2390" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="1530" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="1960" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
+  <rect x="2390" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
   <rect x="2842" y="1662" width="340" height="280" fill="#000000"/>
   <rect x="2820" y="1640" width="340" height="280" fill="#FFE600" stroke="#000000" stroke-width="10"/>
-  <rect x="3250" y="1640" width="340" height="280" fill="#F5F2E6" stroke="#000000" stroke-width="6"/>
+  <rect x="3250" y="1640" width="340" height="280" fill="#E5E1D3" stroke="#000000" stroke-width="6"/>
 </svg>

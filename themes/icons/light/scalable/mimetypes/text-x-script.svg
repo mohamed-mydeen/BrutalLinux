@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <rect x="11" y="7" width="29" height="37" fill="#000000"/>
-  <rect x="8" y="4" width="29" height="37" fill="#FFFFFF" stroke="#000000" stroke-width="3"/>
-  <rect x="8" y="4" width="29" height="9" fill="#FFE600" stroke="#000000" stroke-width="3"/>
+  <rect x="11" y="7" width="29" height="37" rx="3" fill="#000000"/>
+  <rect x="8" y="4" width="29" height="37" rx="3" fill="#FFFDF5" stroke="#000000" stroke-width="3"/>
+  <rect x="8" y="4" width="29" height="9" rx="2" fill="#FFE600" stroke="#000000" stroke-width="3"/>
   <polyline points="14,20 20,25 14,30" fill="none" stroke="#0A0A0A" stroke-width="3"/>
   <line x1="22" y1="30" x2="30" y2="30" stroke="#0A0A0A" stroke-width="3"/>
 </svg>

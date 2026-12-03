@@ -10,21 +10,25 @@
 </info>
 
 <constant name="C_title_focused" value="#FFE600"/>
-<constant name="C_title_unfocused" value="#A3A3A3"/>
-<constant name="C_wm_bg_focused" value="#0A0A0A"/>
-<constant name="C_wm_bg_unfocused" value="#141414"/>
+<constant name="C_title_unfocused" value="#B8B3A2"/>
+<constant name="C_wm_bg_focused" value="#121212"/>
+<constant name="C_wm_bg_unfocused" value="#1E1E1E"/>
 <constant name="C_wm_border_focused" value="#FFE600"/>
-<constant name="C_wm_border_unfocused" value="#3D3D3D"/>
-<constant name="C_btn_bg" value="#141414"/>
+<constant name="C_wm_border_unfocused" value="#4D4D4D"/>
+<constant name="C_wm_accent" value="#FFE600"/>
+<constant name="C_btn_bg" value="#1E1E1E"/>
 <constant name="C_btn_bg_hover" value="#FFE600"/>
 <constant name="C_btn_bg_active" value="#FFFDF5"/>
 <constant name="C_btn_fg" value="#FFE600"/>
 <constant name="C_btn_fg_hover" value="#000000"/>
 <constant name="C_btn_fg_active" value="#000000"/>
 <constant name="C_btn_shadow" value="#FFE600"/>
-<constant name="C_close_bg" value="#FF4D2E"/>
+<constant name="C_close_bg" value="#FF5C40"/>
 <constant name="C_close_bg_hover" value="#FFE600"/>
 <constant name="C_close_fg" value="#000000"/>
+<constant name="C_min_bg" value="#FFE600"/>
+<constant name="C_max_bg" value="#00E676"/>
+<constant name="C_max_fg" value="#000000"/>
 
 <frame_geometry name="normal" title_scale="medium" rounded_top_left="false" rounded_top_right="false">
   <distance name="left_width" value="3"/>
@@ -102,6 +106,7 @@
 
 <draw_ops name="titlebar_focused">
   <rectangle color="C_wm_bg_focused" x="0" y="0" width="width" height="height" filled="true"/>
+  <rectangle color="C_wm_accent" x="0" y="0" width="width" height="4" filled="true"/>
   <rectangle color="C_wm_border_focused" x="0" y="height - 2" width="width" height="2" filled="true"/>
 </draw_ops>
 
@@ -186,9 +191,9 @@
 <draw_ops name="maximize_focused">
   <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
   <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
-  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
-  <rectangle color="C_btn_fg" x="10" y="8" width="9" height="9" filled="false"/>
-  <rectangle color="C_btn_fg" x="10" y="8" width="9" height="2" filled="true"/>
+  <rectangle color="C_max_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_max_fg" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_max_fg" x="10" y="8" width="9" height="2" filled="true"/>
 </draw_ops>
 
 <draw_ops name="maximize_focused_prelight">
@@ -231,8 +236,8 @@
 <draw_ops name="minimize_focused">
   <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
   <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
-  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
-  <rectangle color="C_btn_fg" x="10" y="14" width="9" height="3" filled="true"/>
+  <rectangle color="C_min_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="14" width="9" height="3" filled="true"/>
 </draw_ops>
 
 <draw_ops name="minimize_focused_prelight">

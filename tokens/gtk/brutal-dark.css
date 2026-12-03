@@ -1,23 +1,23 @@
 /* Auto-generated from tokens/tokens.json — do not edit manually. */
 
-@define-color brutal_bg_canvas #0A0A0A;
-@define-color brutal_bg_surface #141414;
-@define-color brutal_bg_surface_alt #1F1F1F;
+@define-color brutal_bg_canvas #121212;
+@define-color brutal_bg_surface #1E1E1E;
+@define-color brutal_bg_surface_alt #2A2A2A;
 @define-color brutal_bg_accent #FFE600;
 @define-color brutal_bg_accent_hover #FFED4A;
 @define-color brutal_bg_inverse #FFE600;
 @define-color brutal_fg_primary #FFFDF5;
 @define-color brutal_fg_secondary #E5E1D3;
-@define-color brutal_fg_muted #A3A3A3;
+@define-color brutal_fg_muted #B8B3A2;
 @define-color brutal_fg_on_accent #000000;
 @define-color brutal_fg_on_inverse #000000;
 @define-color brutal_fg_on_danger #000000;
 @define-color brutal_border_primary #FFE600;
-@define-color brutal_border_subtle #3D3D3D;
+@define-color brutal_border_subtle #4D4D4D;
 @define-color brutal_border_accent #FFE600;
 @define-color brutal_shadow_color #FFE600;
 @define-color brutal_focus_ring #FFE600;
-@define-color brutal_status_danger #FF4D2E;
+@define-color brutal_status_danger #FF5C40;
 @define-color brutal_status_success #00E676;
-@define-color brutal_status_info #4D94FF;
+@define-color brutal_status_info #5CA0FF;
 @define-color brutal_status_warning #FFB300;

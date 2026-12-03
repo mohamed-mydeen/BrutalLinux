@@ -43,6 +43,7 @@ window {
 
   &.csd {
     border: $brutal-border-md solid $brutal-border-primary;
+    border-radius: $brutal-radius-md;
     box-shadow: $brutal-shadow-lg;
 
     &:backdrop {
@@ -73,12 +74,14 @@ headerbar {
   padding: 4px 8px;
   color: $brutal-wm-title;
   background-color: $brutal-wm-bg;
+  border-top: 3px solid $brutal-bg-accent;
   border-bottom: $brutal-border-sm solid $brutal-border-primary;
   border-radius: $brutal-radius-none;
 
   &:backdrop {
     color: $brutal-fg-muted;
-    background-color: $brutal-bg-surface-alt;
+    background-color: $brutal-bg-canvas;
+    border-top-color: $brutal-border-subtle;
     border-bottom-color: $brutal-border-subtle;
   }
 
@@ -87,12 +90,12 @@ headerbar {
   }
 
   windowcontrols > button {
-    min-width: 24px;
-    min-height: 24px;
+    min-width: 22px;
+    min-height: 22px;
     padding: 2px;
-    margin: 0 2px;
+    margin: 0 3px;
     border: $brutal-border-sm solid $brutal-border-primary;
-    border-radius: $brutal-radius-none;
+    border-radius: 9999px;
     background-color: $brutal-bg-surface;
     color: $brutal-fg-primary;
     box-shadow: $brutal-shadow-sm;
@@ -111,11 +114,16 @@ headerbar {
     &.close {
       background-color: $brutal-status-danger;
       color: $brutal-fg-on-danger;
+    }
 
-      &:hover {
-        background-color: $brutal-bg-accent;
-        color: $brutal-fg-on-accent;
-      }
+    &.minimize {
+      background-color: $brutal-bg-accent;
+      color: $brutal-fg-on-accent;
+    }
+
+    &.maximize {
+      background-color: $brutal-status-success;
+      color: #ffffff;
     }
   }
 }
@@ -129,9 +137,9 @@ button {
   padding: 5px 12px;
   font-weight: bold;
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface;
+  background-color: $brutal-bg-surface-alt;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   box-shadow: $brutal-shadow-sm;
   transition: none;
 
@@ -198,12 +206,13 @@ entry {
   min-height: 30px;
   padding: 4px 8px;
   color: $brutal-fg-primary;
-  background-color: $brutal-bg-surface;
+  background-color: $brutal-bg-canvas;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
   box-shadow: $brutal-shadow-sm;
 
   &:focus-within {
+    background-color: $brutal-bg-surface;
     outline: $brutal-border-sm solid $brutal-focus-ring;
     box-shadow: $brutal-shadow-md;
   }
@@ -321,7 +330,7 @@ popover > contents {
   background-color: $brutal-bg-surface;
   color: $brutal-fg-primary;
   border: $brutal-border-md solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   box-shadow: $brutal-shadow-md;
 }
 
@@ -329,7 +338,7 @@ popover modelbutton {
   min-height: 26px;
   padding: 4px 10px;
   font-weight: bold;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-sm;
 
   &:hover {
     color: $brutal-fg-on-accent;
@@ -362,7 +371,7 @@ list {
   background-color: $brutal-bg-surface;
   color: $brutal-fg-primary;
   border: $brutal-border-sm solid $brutal-border-primary;
-  border-radius: $brutal-radius-none;
+  border-radius: $brutal-radius-md;
   box-shadow: $brutal-shadow-sm;
 }
 
@@ -401,6 +410,13 @@ tooltip.background {
   border: $brutal-border-sm solid $brutal-border-primary;
   border-radius: $brutal-radius-none;
   font-weight: bold;
+}
+
+dialog,
+messagedialog,
+window.dialog {
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
 }
 
 toast {

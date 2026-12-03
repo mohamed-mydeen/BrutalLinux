@@ -1,0 +1,29 @@
+{
+  "layout": {
+    "type": "layout",
+    "pages": ["appearance"],
+    "appearance": {
+      "type": "page",
+      "title": "Appearance",
+      "sections": ["palette"]
+    },
+    "palette": {
+      "type": "section",
+      "title": "Control Center Accent Colour",
+      "keys": ["accentPreset"]
+    }
+  },
+  "accentPreset": {
+    "type": "combobox",
+    "default": "sea-blue",
+    "description": "Accent colour preset",
+    "options": {
+      "Sea Blue (Default)": "sea-blue",
+      "Lavender": "lavender",
+      "Mint Green": "mint-green",
+      "Rose Pink": "rose-pink",
+      "Amber": "amber",
+      "Graphite": "graphite"
+    }
+  }
+}

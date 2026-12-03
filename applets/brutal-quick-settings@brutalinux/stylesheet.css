@@ -1,24 +1,317 @@
-/* BRUTALinux Quick Settings — Yellow + Black Neo-Brutalist Applet Styles */
+/* macOS Control Center — Translucent Blue Frosted Glass (Zero Neo-Brutalist Styling) */
 
-.brutal-qs-header {
-  background-color: #FFE600;
-  color: #000000;
-  font-weight: bold;
-  border-bottom: 2px solid #000000;
-  padding: 6px 12px;
+.menu.macos-cc-menu {
+  background-color: #4D88C6;
+  background-gradient-direction: vertical;
+  background-gradient-start: #4A84C2;
+  background-gradient-end: #6098D2;
+  border: 1px solid #9EC4EB;
+  border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  padding: 8px;
+  color: #0F172A;
 }
 
-.brutal-qs-label {
-  font-weight: bold;
+.macos-cc-root {
+  spacing: 10px;
+  padding: 6px;
 }
 
-.brutal-qs-shortcut {
-  font-weight: bold;
-  border-top: 2px solid #000000;
+.macos-cc-top-row {
+  spacing: 10px;
 }
 
-.brutal-qs-shortcut:hover,
-.brutal-qs-shortcut:active {
-  background-color: #FFE600;
-  color: #000000;
+.macos-cc-right-col {
+  spacing: 10px;
+}
+
+.macos-cc-bottom-right-row {
+  spacing: 10px;
+}
+
+.macos-cc-card {
+  background-color: #84B2DF;
+  background-gradient-direction: vertical;
+  background-gradient-start: #8CB8E3;
+  background-gradient-end: #7AA9D8;
+  border: 1px solid #A8CBEB;
+  border-radius: 14px;
+  padding: 10px 12px;
+  spacing: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.macos-cc-connectivity-card {
+  padding: 10px 11px;
+  spacing: 10px;
+  min-width: 148px;
+}
+
+.macos-cc-conn-btn {
+  border-radius: 10px;
+  padding: 3px 4px;
+  border: none;
+  background-color: transparent;
+  transition-duration: 120ms;
+}
+
+.macos-cc-conn-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.macos-cc-conn-row {
+  spacing: 9px;
+}
+
+.macos-cc-conn-labels {
+  spacing: 1px;
+}
+
+.macos-cc-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  background-color: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+  transition-duration: 140ms;
+}
+
+.macos-cc-circle-active {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.macos-cc-circle-dnd {
+  background-color: #1E293B;
+  color: #CBD5E1;
+}
+
+.macos-cc-circle-dnd-active {
+  background-color: #5E5CE6;
+  color: #FFFFFF;
+}
+
+.macos-cc-dnd-card {
+  padding: 12px 12px;
+  min-width: 146px;
+  min-height: 54px;
+  transition-duration: 120ms;
+}
+
+.macos-cc-dnd-card:hover {
+  background-color: rgba(255, 255, 255, 0.34);
+}
+
+.macos-cc-dnd-row {
+  spacing: 10px;
+}
+
+.macos-cc-tile-card {
+  padding: 10px 8px;
+  min-height: 56px;
+  transition-duration: 120ms;
+}
+
+.macos-cc-tile-card:hover {
+  background-color: rgba(255, 255, 255, 0.34);
+}
+
+.macos-cc-tile-box {
+  spacing: 5px;
+}
+
+.macos-cc-title {
+  font-size: 12.5px;
+  font-weight: bold;
+  color: #0F172A;
+}
+
+.macos-cc-subtitle {
+  font-size: 10.5px;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+.macos-cc-tile-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #0F172A;
+  text-align: center;
+}
+
+.macos-cc-slider-card {
+  padding: 10px 12px 11px 12px;
+  spacing: 8px;
+}
+
+.macos-cc-slider-row {
+  spacing: 8px;
+}
+
+.macos-cc-slider-wrap {
+  height: 24px;
+  min-width: 0;
+}
+
+.macos-cc-slider-area {
+  height: 24px;
+  min-width: 0;
+}
+
+.macos-cc-slider-icon {
+  color: rgba(15, 23, 42, 0.62);
+  padding-left: 7px;
+}
+
+.macos-cc-output-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background-color: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+  transition-duration: 120ms;
+}
+
+.macos-cc-output-btn:hover {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.macos-cc-music-card {
+  padding: 10px 12px;
+}
+
+.macos-cc-music-row {
+  spacing: 10px;
+}
+
+.macos-cc-art-frame {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: rgba(15, 23, 42, 0.14);
+}
+
+.macos-cc-art-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: #FA2D48;
+  color: #FFFFFF;
+}
+
+.macos-cc-media-labels {
+  spacing: 2px;
+}
+
+.macos-cc-media-controls {
+  spacing: 4px;
+}
+
+.macos-cc-media-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  color: rgba(15, 23, 42, 0.85);
+  background-color: transparent;
+  transition-duration: 120ms;
+}
+
+.macos-cc-media-btn:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: #0F172A;
+}
+
+.macos-cc-media-btn:insensitive {
+  color: rgba(15, 23, 42, 0.35);
+}
+
+/* Accent Colour Presets */
+.menu.macos-cc-menu.macos-cc-palette-sea-blue {
+  background-color: rgba(74, 134, 198, 0.88);
+  background-gradient-start: rgba(72, 132, 198, 0.90);
+  background-gradient-end: rgba(96, 152, 212, 0.86);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.menu.macos-cc-menu.macos-cc-palette-lavender {
+  background-color: rgba(126, 114, 196, 0.88);
+  background-gradient-start: rgba(122, 110, 194, 0.90);
+  background-gradient-end: rgba(154, 142, 214, 0.86);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.macos-cc-palette-lavender .macos-cc-circle-active {
+  background-color: #7C3AED;
+}
+
+.menu.macos-cc-menu.macos-cc-palette-mint-green {
+  background-color: rgba(74, 166, 134, 0.88);
+  background-gradient-start: rgba(70, 162, 130, 0.90);
+  background-gradient-end: rgba(102, 188, 158, 0.86);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.macos-cc-palette-mint-green .macos-cc-circle-active {
+  background-color: #059669;
+}
+
+.menu.macos-cc-menu.macos-cc-palette-rose-pink {
+  background-color: rgba(196, 108, 138, 0.88);
+  background-gradient-start: rgba(194, 104, 134, 0.90);
+  background-gradient-end: rgba(216, 134, 162, 0.86);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.macos-cc-palette-rose-pink .macos-cc-circle-active {
+  background-color: #E11D48;
+}
+
+.menu.macos-cc-menu.macos-cc-palette-amber {
+  background-color: rgba(204, 146, 68, 0.88);
+  background-gradient-start: rgba(202, 142, 64, 0.90);
+  background-gradient-end: rgba(220, 168, 96, 0.86);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.macos-cc-palette-amber .macos-cc-circle-active {
+  background-color: #D97706;
+}
+
+.menu.macos-cc-menu.macos-cc-palette-graphite {
+  background-color: rgba(54, 58, 66, 0.90);
+  background-gradient-start: rgba(52, 56, 64, 0.92);
+  background-gradient-end: rgba(72, 76, 86, 0.88);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #F8FAFC;
+}
+
+.macos-cc-palette-graphite .macos-cc-card {
+  background-color: rgba(255, 255, 255, 0.14);
+  background-gradient-start: rgba(255, 255, 255, 0.16);
+  background-gradient-end: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+.macos-cc-palette-graphite .macos-cc-title,
+.macos-cc-palette-graphite .macos-cc-tile-title,
+.macos-cc-palette-graphite .macos-cc-media-btn {
+  color: #F8FAFC;
+}
+
+.macos-cc-palette-graphite .macos-cc-subtitle {
+  color: rgba(248, 250, 252, 0.72);
+}
+
+.macos-cc-palette-graphite .macos-cc-circle {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+}
+
+.macos-cc-palette-graphite .macos-cc-circle-active {
+  background-color: #0A84FF;
+  color: #FFFFFF;
+}
+
+.macos-cc-palette-graphite .macos-cc-output-btn {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
 }

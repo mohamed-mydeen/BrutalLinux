@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import shutil
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
+PLANK_DOCK_SCHEMA = "net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/"
 
 FORBIDDEN_HOME_ROOTS = {
     Path("/"),
@@ -31,15 +33,41 @@ FORBIDDEN_HOME_ROOTS = {
 GSETTINGS_TARGETS = [
     ("org.cinnamon.theme", "name"),
     ("org.cinnamon.desktop.wm.preferences", "theme"),
+    ("org.cinnamon.desktop.wm.preferences", "button-layout"),
+    ("org.cinnamon", "panels-enabled"),
+    ("org.cinnamon", "panels-height"),
+    ("org.cinnamon", "panels-autohide"),
+    ("org.cinnamon", "enabled-applets"),
     ("org.cinnamon.desktop.interface", "gtk-theme"),
     ("org.cinnamon.desktop.interface", "icon-theme"),
     ("org.cinnamon.desktop.interface", "cursor-theme"),
+    ("org.cinnamon.background", "mode"),
+    ("org.cinnamon.desktop.background.slideshow", "slideshow-enabled"),
     ("org.cinnamon.desktop.background", "picture-uri"),
     ("org.cinnamon.desktop.background", "picture-options"),
+    ("org.gnome.desktop.background", "picture-uri"),
+    ("org.gnome.desktop.background", "picture-uri-dark"),
+    ("org.gnome.desktop.background", "picture-options"),
     ("org.gnome.desktop.interface", "gtk-theme"),
     ("org.gnome.desktop.interface", "icon-theme"),
     ("org.gnome.desktop.interface", "cursor-theme"),
     ("org.gnome.desktop.interface", "color-scheme"),
+    ("net.launchpad.plank", "enabled-docks"),
+    (PLANK_DOCK_SCHEMA, "alignment"),
+    (PLANK_DOCK_SCHEMA, "items-alignment"),
+    (PLANK_DOCK_SCHEMA, "position"),
+    (PLANK_DOCK_SCHEMA, "offset"),
+    (PLANK_DOCK_SCHEMA, "icon-size"),
+    (PLANK_DOCK_SCHEMA, "zoom-enabled"),
+    (PLANK_DOCK_SCHEMA, "zoom-percent"),
+    (PLANK_DOCK_SCHEMA, "hide-mode"),
+    (PLANK_DOCK_SCHEMA, "hide-delay"),
+    (PLANK_DOCK_SCHEMA, "unhide-delay"),
+    (PLANK_DOCK_SCHEMA, "auto-pinning"),
+    (PLANK_DOCK_SCHEMA, "pinned-only"),
+    (PLANK_DOCK_SCHEMA, "show-dock-item"),
+    (PLANK_DOCK_SCHEMA, "tooltips-enabled"),
+    (PLANK_DOCK_SCHEMA, "theme"),
 ]
 
 WALLPAPER_STYLES = ("blocks", "grid", "stripes", "monolith", "bauhaus", "split", "matrix")
@@ -80,7 +108,21 @@ def render_metatheme_index(mode: str) -> str:
         f"MetacityTheme={label}\n"
         f"IconTheme={label}\n"
         f"CursorTheme=BRUTALinux-Cursors-{mode.capitalize()}\n"
-        "ButtonLayout=menu:minimize,maximize,close\n"
+        "ButtonLayout=close,minimize,maximize:\n"
+    )
+
+
+def render_plank_autostart() -> str:
+    return (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Name=BRUTALinux Dock\n"
+        "Comment=macOS-style Plank application dock for BRUTALinux\n"
+        "Exec=/usr/bin/plank\n"
+        "Icon=plank\n"
+        "Terminal=false\n"
+        "X-GNOME-Autostart-enabled=true\n"
+        "OnlyShowIn=X-Cinnamon;Cinnamon;\n"
     )
 
 
@@ -132,7 +174,20 @@ def build_install_items(home_dir: Path, include_applets: bool = True) -> list[Co
         )
         add_tree(ROOT / "themes" / "cursors" / mode, cursor_root)
 
+        plank_root = ensure_within_home(
+            home / ".local" / "share" / "plank" / "themes" / f"BRUTALinux-Dock-{mode.capitalize()}",
+            home,
+        )
+        add_tree(ROOT / "themes" / "plank" / mode, plank_root)
+
     add_tree(ROOT / "assets" / "wallpapers", home / ".local" / "share" / "backgrounds" / "brutalinux")
+    items.append(
+        CopyItem(
+            src=None,
+            dst=ensure_within_home(home / ".config" / "autostart" / "brutalinux-dock.desktop", home),
+            content=render_plank_autostart(),
+        )
+    )
 
     if include_applets:
         for uuid in ("brutal-clipboard@brutalinux", "brutal-quick-settings@brutalinux"):
@@ -149,7 +204,79 @@ def default_gsettings_runner(args: list[str]) -> tuple[int, str, str]:
     return proc.returncode, proc.stdout.strip(), proc.stderr.strip()
 
 
-def desired_gsettings(home_dir: Path, variant: str, wallpaper_style: str) -> dict[str, str]:
+def transform_enabled_applets(raw_value: str, include_quick_settings: bool = True) -> str:
+    """Arrange macOS top panel1 (centered clock, Control Center, no duplicate Wi-Fi/Sound) and retire panel2."""
+    entries = ast.literal_eval(raw_value)
+    if not isinstance(entries, list):
+        raise ValueError("enabled-applets must be a list")
+
+    left_items: list[tuple[str, str]] = []
+    center_items: list[tuple[str, str]] = []
+    right_items: list[tuple[str, str]] = []
+    other_items: list[str] = []
+
+    dock_uuids = {"grouped-window-list@cinnamon.org", "window-list@cinnamon.org", "panel-launchers@cinnamon.org"}
+    replaced_uuids = {"network@cinnamon.org", "sound@cinnamon.org", "brutal-quick-settings@brutalinux"}
+
+    for entry in entries:
+        parts = entry.split(":", 4)
+        if len(parts) not in (4, 5):
+            other_items.append(entry)
+            continue
+        panel, zone, _pos, uuid = parts[:4]
+        suffix = f":{parts[4]}" if len(parts) == 5 else ""
+        if panel == "panel1":
+            if uuid == "calendar@cinnamon.org":
+                center_items.append((uuid, suffix))
+            elif uuid in dock_uuids or uuid in replaced_uuids:
+                continue
+            elif uuid == "separator@cinnamon.org" and zone == "left":
+                continue
+            elif zone == "left":
+                left_items.append((uuid, suffix))
+            elif zone == "center":
+                center_items.append((uuid, suffix))
+            else:
+                right_items.append((uuid, suffix))
+        elif panel == "panel2":
+            continue
+        else:
+            other_items.append(entry)
+
+    # Group trailing status applets in clean macOS order: ... -> power -> quick-settings -> notifications -> cornerbar
+    trailing_uuids = ("power@cinnamon.org", "notifications@cinnamon.org", "cornerbar@cinnamon.org")
+    trailing_map: dict[str, list[tuple[str, str]]] = {u: [] for u in trailing_uuids}
+    ordered_right: list[tuple[str, str]] = []
+    for item in right_items:
+        if item[0] in trailing_map:
+            trailing_map[item[0]].append(item)
+        else:
+            ordered_right.append(item)
+
+    ordered_right.extend(trailing_map["power@cinnamon.org"])
+    if include_quick_settings:
+        ordered_right.append(("brutal-quick-settings@brutalinux", ""))
+    ordered_right.extend(trailing_map["notifications@cinnamon.org"])
+    ordered_right.extend(trailing_map["cornerbar@cinnamon.org"])
+
+    result: list[str] = []
+    for idx, (uuid, suffix) in enumerate(left_items):
+        result.append(f"panel1:left:{idx}:{uuid}{suffix}")
+    for idx, (uuid, suffix) in enumerate(center_items):
+        result.append(f"panel1:center:{idx}:{uuid}{suffix}")
+    for idx, (uuid, suffix) in enumerate(ordered_right):
+        result.append(f"panel1:right:{idx}:{uuid}{suffix}")
+    result.extend(other_items)
+    return "[" + ", ".join(repr(item) for item in result) + "]"
+
+
+def desired_gsettings(
+    home_dir: Path,
+    variant: str,
+    wallpaper_style: str,
+    original_applets: str | None = None,
+    include_applets: bool = True,
+) -> dict[str, str]:
     if variant not in ("light", "dark"):
         raise ValueError(f"Unsupported variant: {variant}")
     if wallpaper_style not in WALLPAPER_STYLES:
@@ -162,19 +289,51 @@ def desired_gsettings(home_dir: Path, variant: str, wallpaper_style: str) -> dic
         home_dir / ".local" / "share" / "backgrounds" / "brutalinux" / "4k" / f"brutal-{variant}-{wallpaper_style}-4k.png",
         home_dir,
     )
-    return {
+    wallpaper_uri = wallpaper_path.as_uri()
+    settings = {
         "org.cinnamon.theme::name": f"'{label}'",
         "org.cinnamon.desktop.wm.preferences::theme": f"'{label}'",
+        "org.cinnamon.desktop.wm.preferences::button-layout": "'close,minimize,maximize:'",
+        "org.cinnamon::panels-enabled": "['1:0:top']",
+        "org.cinnamon::panels-height": "['1:32']",
+        "org.cinnamon::panels-autohide": "['1:false']",
         "org.cinnamon.desktop.interface::gtk-theme": f"'{label}'",
         "org.cinnamon.desktop.interface::icon-theme": f"'{label}'",
         "org.cinnamon.desktop.interface::cursor-theme": f"'{cursor_label}'",
-        "org.cinnamon.desktop.background::picture-uri": f"'{wallpaper_path.as_uri()}'",
+        "org.cinnamon.background::mode": "'wallpaper'",
+        "org.cinnamon.desktop.background.slideshow::slideshow-enabled": "false",
+        "org.gnome.desktop.background::picture-uri": f"'{wallpaper_uri}'",
+        "org.gnome.desktop.background::picture-uri-dark": f"'{wallpaper_uri}'",
+        "org.gnome.desktop.background::picture-options": "'zoom'",
+        "org.cinnamon.desktop.background::picture-uri": f"'{wallpaper_uri}'",
         "org.cinnamon.desktop.background::picture-options": "'zoom'",
         "org.gnome.desktop.interface::gtk-theme": f"'{label}'",
         "org.gnome.desktop.interface::icon-theme": f"'{label}'",
         "org.gnome.desktop.interface::cursor-theme": f"'{cursor_label}'",
         "org.gnome.desktop.interface::color-scheme": f"'{color_scheme}'",
+        "net.launchpad.plank::enabled-docks": "['dock1']",
+        f"{PLANK_DOCK_SCHEMA}::alignment": "'center'",
+        f"{PLANK_DOCK_SCHEMA}::items-alignment": "'center'",
+        f"{PLANK_DOCK_SCHEMA}::position": "'bottom'",
+        f"{PLANK_DOCK_SCHEMA}::offset": "0",
+        f"{PLANK_DOCK_SCHEMA}::icon-size": "44",
+        f"{PLANK_DOCK_SCHEMA}::zoom-enabled": "true",
+        f"{PLANK_DOCK_SCHEMA}::zoom-percent": "145",
+        f"{PLANK_DOCK_SCHEMA}::hide-mode": "'intelligent'",
+        f"{PLANK_DOCK_SCHEMA}::hide-delay": "150",
+        f"{PLANK_DOCK_SCHEMA}::unhide-delay": "0",
+        f"{PLANK_DOCK_SCHEMA}::auto-pinning": "true",
+        f"{PLANK_DOCK_SCHEMA}::pinned-only": "false",
+        f"{PLANK_DOCK_SCHEMA}::show-dock-item": "false",
+        f"{PLANK_DOCK_SCHEMA}::tooltips-enabled": "true",
+        f"{PLANK_DOCK_SCHEMA}::theme": f"'BRUTALinux-Dock-{variant.capitalize()}'",
     }
+    if original_applets:
+        settings["org.cinnamon::enabled-applets"] = transform_enabled_applets(
+            original_applets,
+            include_quick_settings=include_applets,
+        )
+    return settings
 
 
 def backup_gsettings(
@@ -184,23 +343,54 @@ def backup_gsettings(
 ) -> dict[str, str]:
     ensure_within_home(backup_path, home_dir)
     if backup_path.exists():
-        existing = json.loads(backup_path.read_text(encoding="utf-8"))
-        return existing["settings"]
+        payload = json.loads(backup_path.read_text(encoding="utf-8"))
+        captured = dict(payload.get("settings", {}))
+        created_at = payload.get("created_at") or datetime.now(timezone.utc).isoformat()
+    else:
+        captured = {}
+        created_at = datetime.now(timezone.utc).isoformat()
 
-    captured: dict[str, str] = {}
+    updated = not backup_path.exists()
     for schema, key in GSETTINGS_TARGETS:
+        full_key = f"{schema}::{key}"
+        if full_key in captured:
+            continue
         rc, out, _err = gsettings_fn(["get", schema, key])
         if rc == 0 and out:
-            captured[f"{schema}::{key}"] = out
+            captured[full_key] = out
+            updated = True
 
-    payload = {
-        "version": 1,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "settings": captured,
-    }
-    backup_path.parent.mkdir(parents=True, exist_ok=True)
-    backup_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    if updated:
+        payload = {
+            "version": 1,
+            "created_at": created_at,
+            "settings": captured,
+        }
+        backup_path.parent.mkdir(parents=True, exist_ok=True)
+        backup_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return captured
+
+
+def _register_wallpaper_folder(home_dir: Path) -> str | None:
+    folder = str(ensure_within_home(home_dir / ".local" / "share" / "backgrounds" / "brutalinux" / "4k", home_dir))
+    lst_path = ensure_within_home(home_dir / ".config" / "cinnamon" / "backgrounds" / "user-folders.lst", home_dir)
+    existing = lst_path.read_text(encoding="utf-8").splitlines() if lst_path.exists() else []
+    if folder in existing:
+        return None
+    lst_path.parent.mkdir(parents=True, exist_ok=True)
+    updated = [*existing, folder]
+    lst_path.write_text("\n".join(updated) + "\n", encoding="utf-8")
+    return folder
+
+
+def _unregister_wallpaper_folder(home_dir: Path, folder: str | None) -> None:
+    if not folder:
+        return
+    lst_path = ensure_within_home(home_dir / ".config" / "cinnamon" / "backgrounds" / "user-folders.lst", home_dir)
+    if not lst_path.exists():
+        return
+    kept = [line for line in lst_path.read_text(encoding="utf-8").splitlines() if line != folder]
+    lst_path.write_text(("\n".join(kept) + "\n") if kept else "", encoding="utf-8")
 
 
 def _record_new_dirs(path: Path, home_dir: Path, created_dirs: list[str], seen: set[str]) -> None:
@@ -217,6 +407,21 @@ def _record_new_dirs(path: Path, home_dir: Path, created_dirs: list[str], seen: 
             created_dirs.append(s)
 
 
+def _sync_plank_process(start: bool) -> None:
+    if not shutil.which("plank"):
+        return
+    uid = str(os.getuid())
+    subprocess.run(["pkill", "-u", uid, "-x", "plank"], capture_output=True, text=True)
+    if start:
+        subprocess.Popen(
+            ["plank"],
+            start_new_session=True,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+
 def run_install(
     home_dir: Path,
     variant: str = "dark",
@@ -227,7 +432,14 @@ def run_install(
 ) -> dict:
     home = validate_home_dir(home_dir)
     items = build_install_items(home, include_applets=include_applets)
-    target_settings = desired_gsettings(home, variant, wallpaper_style)
+    rc, current_applets, _err = gsettings_fn(["get", "org.cinnamon", "enabled-applets"])
+    target_settings = desired_gsettings(
+        home,
+        variant,
+        wallpaper_style,
+        original_applets=current_applets if rc == 0 and current_applets else None,
+        include_applets=include_applets,
+    )
     sdir = state_dir_for(home)
     manifest_path = ensure_within_home(sdir / "manifest.json", home)
     backup_path = ensure_within_home(sdir / "backup.json", home)
@@ -246,15 +458,28 @@ def run_install(
     # Load previous manifest dirs if re-installing
     created_dirs: list[str] = []
     seen_dirs: set[str] = set()
+    old_files: list[str] = []
+    registered_folder: str | None = None
     if manifest_path.exists():
         old = json.loads(manifest_path.read_text(encoding="utf-8"))
+        old_files = list(old.get("files", []))
+        registered_folder = old.get("registered_wallpaper_folder")
         for d in old.get("created_dirs", []):
             seen_dirs.add(d)
             created_dirs.append(d)
 
-    backup_gsettings(backup_path, home, gsettings_fn)
+    backed_up = backup_gsettings(backup_path, home, gsettings_fn)
+    if "org.cinnamon::enabled-applets" in backed_up:
+        target_settings = desired_gsettings(
+            home,
+            variant,
+            wallpaper_style,
+            original_applets=backed_up["org.cinnamon::enabled-applets"],
+            include_applets=include_applets,
+        )
 
     installed_files: list[str] = []
+    new_file_set: set[str] = set()
     for item in items:
         dst = ensure_within_home(item.dst, home)
         _record_new_dirs(dst, home, created_dirs, seen_dirs)
@@ -268,7 +493,24 @@ def run_install(
                 dst.symlink_to(os.readlink(item.src))
             else:
                 shutil.copy2(item.src, dst)
-        installed_files.append(str(dst))
+        dst_str = str(dst)
+        installed_files.append(dst_str)
+        new_file_set.add(dst_str)
+
+    for prev_str in old_files:
+        if prev_str not in new_file_set:
+            prev_path = ensure_within_home(Path(prev_str), home)
+            if prev_path.is_symlink() or prev_path.is_file():
+                prev_path.unlink()
+            cur = prev_path.parent
+            while cur != home and cur.is_dir() and not any(cur.iterdir()):
+                ensure_within_home(cur, home)
+                cur.rmdir()
+                cur = cur.parent
+
+    newly_registered = _register_wallpaper_folder(home)
+    if newly_registered:
+        registered_folder = newly_registered
 
     manifest = {
         "version": 1,
@@ -277,6 +519,7 @@ def run_install(
         "wallpaper_style": wallpaper_style,
         "files": installed_files,
         "created_dirs": created_dirs,
+        "registered_wallpaper_folder": registered_folder,
     }
     sdir.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -289,6 +532,35 @@ def run_install(
             applied_settings.append(full_key)
         elif "No such schema" not in err and "No such key" not in err:
             raise RuntimeError(f"gsettings set {schema} {key} failed: {err}")
+
+    if gsettings_fn is default_gsettings_runner:
+        for mode in ("light", "dark"):
+            icon_dir = ensure_within_home(
+                home / ".local" / "share" / "icons" / f"BRUTALinux-{mode.capitalize()}",
+                home,
+            )
+            if (icon_dir / "index.theme").exists():
+                subprocess.run(
+                    ["gtk-update-icon-cache", "-f", "-q", str(icon_dir)],
+                    capture_output=True,
+                    text=True,
+                )
+        subprocess.run(
+            [
+                "gdbus",
+                "call",
+                "--session",
+                "--dest",
+                "org.Cinnamon",
+                "--object-path",
+                "/org/Cinnamon",
+                "--method",
+                "org.Cinnamon.ReloadTheme",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        _sync_plank_process(start=True)
 
     return {
         "mode": "apply",
@@ -318,6 +590,7 @@ def run_uninstall(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     tracked_files = [ensure_within_home(Path(p), home) for p in manifest.get("files", [])]
     tracked_dirs = [ensure_within_home(Path(d), home) for d in manifest.get("created_dirs", [])]
+    registered_folder = manifest.get("registered_wallpaper_folder")
 
     backup_settings: dict[str, str] = {}
     if backup_path.exists():
@@ -347,11 +620,24 @@ def run_uninstall(
             fpath.unlink()
             removed_files += 1
 
+    for mode in ("light", "dark"):
+        cache_file = ensure_within_home(
+            home / ".local" / "share" / "icons" / f"BRUTALinux-{mode.capitalize()}" / "icon-theme.cache",
+            home,
+        )
+        if cache_file.is_file():
+            cache_file.unlink()
+
     removed_dirs = 0
     for dpath in sorted(tracked_dirs, key=lambda p: len(p.parts), reverse=True):
         if dpath.is_dir() and not any(dpath.iterdir()):
             dpath.rmdir()
             removed_dirs += 1
+
+    _unregister_wallpaper_folder(home, registered_folder)
+
+    if gsettings_fn is default_gsettings_runner:
+        _sync_plank_process(start=False)
 
     for meta in (manifest_path, backup_path):
         if meta.exists():

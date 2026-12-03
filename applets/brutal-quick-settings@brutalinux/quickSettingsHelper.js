@@ -12,7 +12,8 @@ var QuickSettingsHelper = class QuickSettingsHelper {
         if (typeof fraction !== "number" || !Number.isFinite(fraction)) {
             throw new TypeError("Slider fraction must be a finite number");
         }
-        return QuickSettingsHelper.clampPercent(fraction * 100, min, max);
+        const bounded = Math.min(1, Math.max(0, fraction));
+        return QuickSettingsHelper.clampPercent(bounded * 100, min, max);
     }
 
     static toSliderFraction(percent, min = 0, max = 100) {
@@ -44,6 +45,10 @@ var QuickSettingsHelper = class QuickSettingsHelper {
         return ["nmcli", "radio", "wifi"];
     }
 
+    static buildWifiActiveSsidArgs() {
+        return ["nmcli", "-t", "-f", "ACTIVE,SSID", "dev", "wifi"];
+    }
+
     static buildWifiSetArgs(enabled) {
         if (typeof enabled !== "boolean") {
             throw new TypeError("Wi-Fi enabled flag must be boolean");
@@ -53,6 +58,41 @@ var QuickSettingsHelper = class QuickSettingsHelper {
 
     static buildWifiSettingsArgs() {
         return ["cinnamon-settings", "network"];
+    }
+
+    static buildBluetoothShowArgs() {
+        return ["bluetoothctl", "show"];
+    }
+
+    static buildBluetoothPowerArgs(enabled) {
+        if (typeof enabled !== "boolean") {
+            throw new TypeError("Bluetooth enabled flag must be boolean");
+        }
+        return ["bluetoothctl", "power", enabled ? "on" : "off"];
+    }
+
+    static buildBluetoothSettingsArgs() {
+        return ["cinnamon-settings", "bluetooth"];
+    }
+
+    static buildWarpinatorCheckArgs() {
+        return ["pgrep", "-x", "warpinator"];
+    }
+
+    static buildWarpinatorLaunchArgs() {
+        return ["warpinator"];
+    }
+
+    static buildDisplaySettingsArgs() {
+        return ["cinnamon-settings", "display"];
+    }
+
+    static buildSoundSettingsArgs() {
+        return ["cinnamon-settings", "sound"];
+    }
+
+    static buildXrandrMonitorsArgs() {
+        return ["xrandr", "--listmonitors"];
     }
 
     static parseVolumePercent(stdout) {
@@ -89,5 +129,56 @@ var QuickSettingsHelper = class QuickSettingsHelper {
             return false;
         }
         return null;
+    }
+
+    static parseActiveWifiSsid(stdout) {
+        if (typeof stdout !== "string") {
+            return null;
+        }
+        for (const line of stdout.split(/\r?\n/)) {
+            if (line.startsWith("yes:")) {
+                const ssid = line.slice(4).trim();
+                return ssid.length > 0 ? ssid : null;
+            }
+        }
+        return null;
+    }
+
+    static parseBluetoothPowered(stdout) {
+        if (typeof stdout !== "string") {
+            return null;
+        }
+        const match = stdout.match(/Powered:\s*(yes|no)/i);
+        if (!match) {
+            return null;
+        }
+        return match[1].toLowerCase() === "yes";
+    }
+
+    static parseMonitorCount(stdout) {
+        if (typeof stdout !== "string") {
+            return null;
+        }
+        const match = stdout.match(/Monitors:\s*(\d+)/i);
+        if (!match) {
+            return null;
+        }
+        return Number(match[1]);
+    }
+
+    static formatMediaTitle(title, fallback = "Music") {
+        if (typeof title !== "string" || !title.trim()) {
+            return fallback;
+        }
+        const clean = title.trim();
+        return clean.length > 26 ? clean.slice(0, 25) + "…" : clean;
+    }
+
+    static normalizeAccentPreset(preset) {
+        const valid = ["sea-blue", "lavender", "mint-green", "rose-pink", "amber", "graphite"];
+        if (typeof preset === "string" && valid.includes(preset)) {
+            return preset;
+        }
+        return "sea-blue";
     }
 };
