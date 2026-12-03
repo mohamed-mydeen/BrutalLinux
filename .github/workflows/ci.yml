@@ -15,7 +15,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            sassc libxml2-utils libgtk-3-0 python3-gi python3-cairo python3-pil \
-            gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 x11-apps libgtk-3-bin cjs
+            sassc libxml2-utils python3-gi python3-cairo python3-pil \
+            gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 libgtk-3-bin gtk-update-icon-cache \
+            librsvg2-common libgdk-pixbuf2.0-bin shared-mime-info x11-apps cjs
+      - name: Refresh and verify GdkPixbuf SVG loader
+        run: |
+          sudo /usr/lib/x86_64-linux-gnu/gdk-pixbuf-2.0/gdk-pixbuf-query-loaders --update-cache
+          python3 -c "import gi; gi.require_version('GdkPixbuf', '2.0'); from gi.repository import GdkPixbuf; formats = [f.get_name() for f in GdkPixbuf.Pixbuf.get_formats()]; print('GdkPixbuf formats:', formats); assert 'svg' in formats"
       - name: Run security and release checks
         run: python3 scripts/security-check.py
