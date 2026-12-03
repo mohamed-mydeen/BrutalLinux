@@ -25,7 +25,7 @@ def load_about_data() -> dict[str, str]:
             return json.loads(path.read_text(encoding="utf-8"))
     return {
         "project": "BRUTALinux",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "developer": "Mohamed Mydeen",
         "description": "A Neo-Brutalist desktop experience for Linux Mint Cinnamon.",
         "github": "",
@@ -96,7 +96,7 @@ class BrutalAboutWindow(Gtk.Window):
         title_lbl = Gtk.Label()
         title_lbl.set_markup(
             f"<span size='x-large' weight='bold'>{data.get('project', 'BRUTALinux')}</span>  "
-            f"<span weight='bold'>v{data.get('version', '1.0.0')}</span>"
+            f"<span weight='bold'>v{data.get('version', '1.0.1')}</span>"
         )
         title_lbl.set_halign(Gtk.Align.START)
         dev_lbl = Gtk.Label()

@@ -104,6 +104,7 @@ assertEq(QuickSettingsHelper.buildBluetoothPowerArgs(true).join(" "), "bluetooth
 assertEq(QuickSettingsHelper.buildBluetoothPowerArgs(false).join(" "), "bluetoothctl power off", "bt off argv");
 assertEq(QuickSettingsHelper.buildDisplaySettingsArgs().join(" "), "cinnamon-settings display", "display settings argv");
 assertEq(QuickSettingsHelper.buildSoundSettingsArgs().join(" "), "cinnamon-settings sound", "sound settings argv");
+assertEq(QuickSettingsHelper.buildPowerSettingsArgs().join(" "), "cinnamon-settings power", "power settings argv");
 assertEq(QuickSettingsHelper.formatMediaTitle(""), "Music", "empty media fallback");
 assertEq(QuickSettingsHelper.formatMediaTitle("Long Song Title Exceeding Limit"), "Long Song Title Exceeding…", "truncate long title");
 
@@ -118,5 +119,50 @@ for (const preset of ["sea-blue", "lavender", "mint-green", "rose-pink", "amber"
     assert(qsCss.includes(`.macos-cc-palette-${preset}`), `stylesheet defines ${preset}`);
 }
 assertEq(QuickSettingsHelper.normalizeAccentPreset("invalid"), "sea-blue", "invalid preset falls back to sea-blue");
+
+// 7. Status strip visual selectors
+assertEq(QuickSettingsHelper.formatBatteryPercent(55.4), "55%", "format battery percent");
+assertEq(QuickSettingsHelper.formatBatteryPercent(NaN), null, "reject invalid battery percent");
+
+const batDischarging = QuickSettingsHelper.selectBatteryVisual(55, 2, true);
+assert(batDischarging.visible, "battery visible when present");
+assertEq(batDischarging.iconName, "battery-level-50-symbolic", "55% discharging icon");
+assertEq(batDischarging.label, "55%", "55% label");
+assertEq(batDischarging.tone, "neutral", "55% tone");
+
+const batCharging = QuickSettingsHelper.selectBatteryVisual(82, 1, true);
+assertEq(batCharging.iconName, "battery-level-80-charging-symbolic", "82% charging icon");
+assertEq(batCharging.tone, "charging", "charging tone");
+
+const batLow = QuickSettingsHelper.selectBatteryVisual(12, 2, true);
+assertEq(batLow.tone, "critical", "critical low battery tone");
+
+const batAbsent = QuickSettingsHelper.selectBatteryVisual(0, 0, false);
+assert(!batAbsent.visible, "hide battery indicator when absent");
+
+const wifiConn = QuickSettingsHelper.selectWifiVisual(true, "Home_5G");
+assert(wifiConn.active, "wifi active when connected");
+assertEq(wifiConn.iconName, "network-wireless-signal-excellent-symbolic", "wifi connected icon");
+
+const wifiOff = QuickSettingsHelper.selectWifiVisual(false, null);
+assert(!wifiOff.active, "wifi inactive when off");
+assertEq(wifiOff.iconName, "network-wireless-offline-symbolic", "wifi offline icon");
+
+const btOn = QuickSettingsHelper.selectBluetoothVisual(true, true);
+assert(btOn.visible && btOn.active, "bluetooth active state");
+assertEq(btOn.iconName, "bluetooth-active-symbolic", "bluetooth on icon");
+
+const btUnavailable = QuickSettingsHelper.selectBluetoothVisual(false, false);
+assert(!btUnavailable.visible, "bluetooth hidden when unsupported");
+
+assertEq(QuickSettingsHelper.selectVolumeVisual(75, false).iconName, "audio-volume-high-symbolic", "high volume icon");
+assertEq(QuickSettingsHelper.selectVolumeVisual(50, false).iconName, "audio-volume-medium-symbolic", "medium volume icon");
+assertEq(QuickSettingsHelper.selectVolumeVisual(20, false).iconName, "audio-volume-low-symbolic", "low volume icon");
+assertEq(QuickSettingsHelper.selectVolumeVisual(80, true).iconName, "audio-volume-muted-symbolic", "muted volume icon");
+
+const dndOn = QuickSettingsHelper.selectDndVisual(true);
+assert(dndOn.active, "dnd active state");
+assertEq(dndOn.iconName, "notifications-disabled-symbolic", "dnd on icon");
+assert(!QuickSettingsHelper.selectDndVisual(false).active, "dnd inactive state");
 
 print("OK: BRUTALinux Quick Settings tests passed.");

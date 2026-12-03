@@ -73,6 +73,9 @@ INITIAL_SETTINGS = {
     ("org.gnome.desktop.interface", "icon-theme"): "'Mint-Y'",
     ("org.gnome.desktop.interface", "cursor-theme"): "'Bibata-Modern-Classic'",
     ("org.gnome.desktop.interface", "color-scheme"): "'prefer-dark'",
+    ("org.cinnamon.desktop.screensaver", "font-time"): "'Ubuntu 64'",
+    ("org.cinnamon.desktop.screensaver", "font-date"): "'Ubuntu 24'",
+    ("org.cinnamon.desktop.screensaver", "floating-widgets"): "true",
     ("net.launchpad.plank", "enabled-docks"): "['dock1']",
     (PLANK_DOCK_SCHEMA, "alignment"): "'center'",
     (PLANK_DOCK_SCHEMA, "items-alignment"): "'center'",
@@ -141,7 +144,7 @@ class InstallerTests(unittest.TestCase):
             self.assertIn("panel1:center:0:calendar@cinnamon.org:13", applets)
             self.assertIn("panel1:right:", applets)
             self.assertIn("brutal-quick-settings@brutalinux", applets)
-            self.assertIn("power@cinnamon.org:9", applets)
+            self.assertNotIn("power@cinnamon.org", applets)
             self.assertIn("notifications@cinnamon.org:10", applets)
             self.assertNotIn("network@cinnamon.org", applets)
             self.assertNotIn("sound@cinnamon.org", applets)
@@ -152,6 +155,8 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(gs.store[(PLANK_DOCK_SCHEMA, "zoom-percent")], "145")
             self.assertEqual(gs.store[("org.cinnamon.desktop.interface", "gtk-theme")], "'BRUTALinux-Dark'")
             self.assertEqual(gs.store[("org.cinnamon.desktop.interface", "cursor-theme")], "'BRUTALinux-Cursors-Dark'")
+            self.assertEqual(gs.store[("org.cinnamon.desktop.screensaver", "font-time")], "'Ubuntu Sans Bold 76'")
+            self.assertEqual(gs.store[("org.cinnamon.desktop.screensaver", "floating-widgets")], "false")
             self.assertTrue((home / ".themes" / "BRUTALinux-Dark" / "cinnamon" / "cinnamon.css").exists())
             self.assertTrue((home / ".themes" / "BRUTALinux-Light" / "gtk-3.0" / "gtk.css").exists())
             self.assertTrue((home / ".themes" / "BRUTALinux-Light" / "gtk-4.0" / "gtk.css").exists())

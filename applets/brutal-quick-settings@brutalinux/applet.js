@@ -7,6 +7,7 @@ const Interfaces = imports.misc.interfaces;
 const PopupMenu = imports.ui.popupMenu;
 const Settings = imports.ui.settings;
 const St = imports.gi.St;
+const Tooltips = imports.ui.tooltips;
 const Util = imports.misc.util;
 const { QuickSettingsHelper } = require("./quickSettingsHelper");
 
@@ -15,8 +16,15 @@ const KBD_BACKLIGHT_DEST = "org.freedesktop.UPower";
 const KBD_BACKLIGHT_PATH = "/org/freedesktop/UPower/KbdBacklight";
 const KBD_BACKLIGHT_IFACE = "org.freedesktop.UPower.KbdBacklight";
 const NOTIF_SCHEMA = "org.cinnamon.desktop.notifications";
+const UPOWER_BUS_NAME = "org.freedesktop.UPower";
+const UPOWER_DISPLAY_PATH = "/org/freedesktop/UPower/devices/DisplayDevice";
+const UPOWER_DEVICE_IFACE = "org.freedesktop.UPower.Device";
+const NM_BUS_NAME = "org.freedesktop.NetworkManager";
+const NM_OBJECT_PATH = "/org/freedesktop/NetworkManager";
+const BLUEZ_BUS_NAME = "org.bluez";
 const MIN_BRIGHTNESS_PERCENT = 5;
 const SLIDER_THROTTLE_MS = 40;
+const STATUS_POLL_SECONDS = 15;
 
 function drawRoundedRect(cr, x, y, w, h, r) {
     const radius = Math.max(0, Math.min(r, w / 2, h / 2));
@@ -199,14 +207,13 @@ class MacOsPillSlider {
     }
 }
 
-class BrutalQuickSettingsApplet extends Applet.IconApplet {
+class BrutalQuickSettingsApplet extends Applet.Applet {
     constructor(metadata, orientation, panel_height, instance_id) {
         super(orientation, panel_height, instance_id);
 
         this._metadata = metadata;
         this._registerCustomIconPath();
-        this.set_applet_icon_symbolic_name("control-center-symbolic");
-        this.set_applet_tooltip("Control Center");
+        this.set_applet_tooltip("");
 
         this._brightnessProxy = null;
         this._brightnessChangedId = 0;
@@ -215,10 +222,13 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         this._kbdSupported = false;
 
         this._wifiEnabled = false;
+        this._wifiSsid = null;
         this._bluetoothEnabled = false;
         this._bluetoothSupported = true;
+        this._volumePercent = 100;
         this._muted = false;
         this._dndEnabled = false;
+        this._batteryVisual = QuickSettingsHelper.selectBatteryVisual(0, 0, false);
 
         this._mprisBusName = null;
         this._hasWarpinator = Boolean(GLib.find_program_in_path("warpinator"));
@@ -231,6 +241,10 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         this._volumeTimerId = 0;
         this._brightnessTimerId = 0;
         this._refreshIdleId = 0;
+        this._stripTimerId = 0;
+        this._upowerChangedId = 0;
+        this._nmChangedId = 0;
+        this._bluezChangedId = 0;
         this._cache = {};
 
         this._notifSettings = null;
@@ -251,10 +265,13 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         this.settings.bind("accentPreset", "accentPreset", this._applyAccentPreset);
         this._applyAccentPreset();
 
+        this._buildPanelStrip();
         this._buildMenu();
         this._initBrightnessProxy();
         this._initKbdBacklightProbe();
         this._initNotifWatcher();
+        this._initStatusSignals();
+        this._refreshStatusStrip();
 
         this._menuOpenId = this.menu.connect("open-state-changed", (_menu, isOpen) => {
             if (!isOpen) {
@@ -274,6 +291,158 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
                 });
             }
         });
+    }
+
+    _makeStripButton(child, tooltipText, onClick, extraClass = "") {
+        const btn = new St.Button({
+            style_class: extraClass ? `brutal-status-btn ${extraClass}` : "brutal-status-btn",
+            reactive: true,
+            track_hover: true,
+            can_focus: true,
+            button_mask: St.ButtonMask.ONE,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        btn.set_child(child);
+        btn._tooltip = new Tooltips.Tooltip(btn, tooltipText);
+        btn.connect_after("button-press-event", (_actor, event) => {
+            if (event.get_button() === 1 && this._draggable.inhibit) {
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+        btn.connect("clicked", () => {
+            onClick();
+        });
+        return btn;
+    }
+
+    _launchSettingsPanel(argv) {
+        if (this.menu.isOpen) {
+            this.menu.close();
+        }
+        Util.spawn(argv);
+    }
+
+    _buildPanelStrip() {
+        this._statusStrip = new St.BoxLayout({
+            style_class: "brutal-status-strip",
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+
+        this._panelBatteryLabel = new St.Label({
+            style_class: "brutal-status-battery-label",
+            text: "",
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelBatteryIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-battery-icon",
+            icon_name: "battery-good-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 16,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelBatteryBox = new St.BoxLayout({
+            style_class: "brutal-status-battery",
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelBatteryBox.add_child(this._panelBatteryLabel);
+        this._panelBatteryBox.add_child(this._panelBatteryIcon);
+        this._panelBatteryBtn = this._makeStripButton(
+            this._panelBatteryBox,
+            "Battery",
+            () => this._launchSettingsPanel(QuickSettingsHelper.buildPowerSettingsArgs()),
+            "brutal-status-btn-battery"
+        );
+        this._panelBatteryBtn.hide();
+
+        this._panelDndIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-dnd-icon brutal-status-icon-muted",
+            icon_name: "weather-clear-night-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 14,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelDndBtn = this._makeStripButton(
+            this._panelDndIcon,
+            "Do Not Disturb",
+            () => {
+                if (!this._notifSettings) {
+                    return;
+                }
+                const currentDisplay = this._notifSettings.get_boolean("display-notifications");
+                this._notifSettings.set_boolean("display-notifications", !currentDisplay);
+                this._refreshDnd();
+            },
+            "brutal-status-btn-dnd"
+        );
+
+        this._panelBtIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-bt-icon",
+            icon_name: "bluetooth-active-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 15,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelBtBtn = this._makeStripButton(
+            this._panelBtIcon,
+            "Bluetooth",
+            () => this._launchSettingsPanel(QuickSettingsHelper.buildBluetoothSettingsArgs()),
+            "brutal-status-btn-bt"
+        );
+
+        this._panelWifiIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-wifi-icon",
+            icon_name: "network-wireless-signal-excellent-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 15,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelWifiBtn = this._makeStripButton(
+            this._panelWifiIcon,
+            "Wi-Fi",
+            () => this._launchSettingsPanel(QuickSettingsHelper.buildWifiSettingsArgs()),
+            "brutal-status-btn-wifi"
+        );
+
+        this._panelVolumeIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-volume-icon",
+            icon_name: "audio-volume-high-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 15,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelVolumeBtn = this._makeStripButton(
+            this._panelVolumeIcon,
+            "Sound",
+            () => this._launchSettingsPanel(QuickSettingsHelper.buildSoundSettingsArgs()),
+            "brutal-status-btn-volume"
+        );
+
+        this._panelCcIcon = new St.Icon({
+            style_class: "brutal-status-icon brutal-status-cc-icon",
+            icon_name: "control-center-symbolic",
+            icon_type: St.IconType.SYMBOLIC,
+            icon_size: 15,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._panelCcBtn = this._makeStripButton(
+            this._panelCcIcon,
+            "Control Center",
+            () => {
+                this.menu.toggle();
+            },
+            "brutal-status-btn-cc"
+        );
+
+        this._statusStrip.add_child(this._panelBatteryBtn);
+        this._statusStrip.add_child(this._panelDndBtn);
+        this._statusStrip.add_child(this._panelBtBtn);
+        this._statusStrip.add_child(this._panelWifiBtn);
+        this._statusStrip.add_child(this._panelVolumeBtn);
+        this._statusStrip.add_child(this._panelCcBtn);
+
+        this.actor.add_style_class_name("brutal-status-applet");
+        this.actor.add_child(this._statusStrip);
     }
 
     _applyAccentPreset() {
@@ -700,6 +869,8 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         if (this._pendingVolume !== null) {
             const percent = this._pendingVolume;
             this._pendingVolume = null;
+            this._volumePercent = percent;
+            this._updateVolumeStrip();
             this._runArgs(QuickSettingsHelper.buildVolumeSetArgs(percent));
         }
     }
@@ -814,12 +985,196 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
     _initNotifWatcher() {
         if (!this._notifSettings) {
             this._dndBtn.hide();
+            this._panelDndBtn.hide();
             return;
         }
         this._notifChangedId = this._notifSettings.connect("changed::display-notifications", () => {
             this._refreshDnd();
         });
         this._refreshDnd();
+    }
+
+    _initStatusSignals() {
+        try {
+            this._upowerChangedId = Gio.DBus.system.signal_subscribe(
+                UPOWER_BUS_NAME,
+                "org.freedesktop.DBus.Properties",
+                "PropertiesChanged",
+                UPOWER_DISPLAY_PATH,
+                null,
+                Gio.DBusSignalFlags.NONE,
+                () => {
+                    this._refreshBattery();
+                }
+            );
+        } catch (_err) {
+            this._upowerChangedId = 0;
+        }
+
+        try {
+            this._nmChangedId = Gio.DBus.system.signal_subscribe(
+                NM_BUS_NAME,
+                NM_BUS_NAME,
+                "StateChanged",
+                NM_OBJECT_PATH,
+                null,
+                Gio.DBusSignalFlags.NONE,
+                () => {
+                    this._refreshWifi();
+                }
+            );
+        } catch (_err) {
+            this._nmChangedId = 0;
+        }
+
+        try {
+            this._bluezChangedId = Gio.DBus.system.signal_subscribe(
+                BLUEZ_BUS_NAME,
+                "org.freedesktop.DBus.Properties",
+                "PropertiesChanged",
+                null,
+                "org.bluez.Adapter1",
+                Gio.DBusSignalFlags.NONE,
+                () => {
+                    this._refreshBluetooth();
+                }
+            );
+        } catch (_err) {
+            this._bluezChangedId = 0;
+        }
+
+        this._stripTimerId = GLib.timeout_add_seconds(
+            GLib.PRIORITY_DEFAULT,
+            STATUS_POLL_SECONDS,
+            () => {
+                this._refreshStatusStrip();
+                return GLib.SOURCE_CONTINUE;
+            }
+        );
+    }
+
+    _refreshStatusStrip() {
+        this._refreshBattery();
+        this._refreshVolume();
+        this._refreshWifi();
+        this._refreshBluetooth();
+        this._refreshDnd();
+    }
+
+    _updateBatteryStrip(visual) {
+        this._batteryVisual = visual;
+        if (!visual.visible) {
+            this._panelBatteryBtn.hide();
+            return;
+        }
+        this._panelBatteryBtn.show();
+        this._setLabelIfChanged("bat_label", this._panelBatteryLabel, visual.label);
+        this._panelBatteryIcon.set_icon_name(visual.iconName);
+        for (const cls of [
+            "brutal-status-tone-charging",
+            "brutal-status-tone-low",
+            "brutal-status-tone-critical",
+        ]) {
+            this._panelBatteryBox.remove_style_class_name(cls);
+        }
+        if (visual.tone !== "neutral") {
+            this._panelBatteryBox.add_style_class_name(`brutal-status-tone-${visual.tone}`);
+        }
+        if (this._panelBatteryBtn._tooltip) {
+            this._panelBatteryBtn._tooltip.set_text(visual.tooltip);
+        }
+    }
+
+    _updateVolumeStrip() {
+        const visual = QuickSettingsHelper.selectVolumeVisual(this._volumePercent, this._muted);
+        this._panelVolumeIcon.set_icon_name(visual.iconName);
+        if (visual.muted) {
+            this._panelVolumeIcon.add_style_class_name("brutal-status-icon-muted");
+        } else {
+            this._panelVolumeIcon.remove_style_class_name("brutal-status-icon-muted");
+        }
+        if (this._panelVolumeBtn._tooltip) {
+            this._panelVolumeBtn._tooltip.set_text(visual.tooltip);
+        }
+    }
+
+    _updateWifiStrip() {
+        const visual = QuickSettingsHelper.selectWifiVisual(this._wifiEnabled, this._wifiSsid);
+        this._panelWifiIcon.set_icon_name(visual.iconName);
+        if (visual.active) {
+            this._panelWifiIcon.remove_style_class_name("brutal-status-icon-muted");
+        } else {
+            this._panelWifiIcon.add_style_class_name("brutal-status-icon-muted");
+        }
+        if (this._panelWifiBtn._tooltip) {
+            this._panelWifiBtn._tooltip.set_text(visual.tooltip);
+        }
+    }
+
+    _updateBluetoothStrip() {
+        const visual = QuickSettingsHelper.selectBluetoothVisual(this._bluetoothSupported, this._bluetoothEnabled);
+        if (!visual.visible) {
+            this._panelBtBtn.hide();
+            return;
+        }
+        this._panelBtBtn.show();
+        this._panelBtIcon.set_icon_name(visual.iconName);
+        if (visual.active) {
+            this._panelBtIcon.remove_style_class_name("brutal-status-icon-muted");
+            this._panelBtIcon.add_style_class_name("brutal-status-icon-accent");
+        } else {
+            this._panelBtIcon.remove_style_class_name("brutal-status-icon-accent");
+            this._panelBtIcon.add_style_class_name("brutal-status-icon-muted");
+        }
+        if (this._panelBtBtn._tooltip) {
+            this._panelBtBtn._tooltip.set_text(visual.tooltip);
+        }
+    }
+
+    _updateDndStrip() {
+        const visual = QuickSettingsHelper.selectDndVisual(this._dndEnabled);
+        this._panelDndIcon.set_icon_name(visual.iconName);
+        if (visual.active) {
+            this._panelDndIcon.remove_style_class_name("brutal-status-icon-muted");
+            this._panelDndIcon.add_style_class_name("brutal-status-icon-dnd");
+        } else {
+            this._panelDndIcon.remove_style_class_name("brutal-status-icon-dnd");
+            this._panelDndIcon.add_style_class_name("brutal-status-icon-muted");
+        }
+        if (this._panelDndBtn._tooltip) {
+            this._panelDndBtn._tooltip.set_text(visual.tooltip);
+        }
+    }
+
+    _refreshBattery() {
+        Gio.DBus.system.call(
+            UPOWER_BUS_NAME,
+            UPOWER_DISPLAY_PATH,
+            "org.freedesktop.DBus.Properties",
+            "GetAll",
+            new GLib.Variant("(s)", [UPOWER_DEVICE_IFACE]),
+            null,
+            Gio.DBusCallFlags.NONE,
+            -1,
+            null,
+            (conn, res) => {
+                try {
+                    const props = conn.call_finish(res).deep_unpack()[0];
+                    const isPresent = Boolean(props.IsPresent ? props.IsPresent.deep_unpack() : false);
+                    const devType = props.Type ? props.Type.deep_unpack() : 0;
+                    const percentage = props.Percentage ? props.Percentage.deep_unpack() : 0;
+                    const state = props.State ? props.State.deep_unpack() : 0;
+                    const visual = QuickSettingsHelper.selectBatteryVisual(
+                        percentage,
+                        state,
+                        isPresent && devType === 2
+                    );
+                    this._updateBatteryStrip(visual);
+                } catch (_err) {
+                    this._updateBatteryStrip(QuickSettingsHelper.selectBatteryVisual(0, 0, false));
+                }
+            }
+        );
     }
 
     _setLabelIfChanged(key, label, text) {
@@ -831,6 +1186,7 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
     }
 
     _refreshAll() {
+        this._refreshBattery();
         this._refreshVolume();
         this._refreshBrightness();
         this._refreshWifi();
@@ -859,6 +1215,7 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         } else {
             this._dndBadge.remove_style_class_name("macos-cc-circle-dnd-active");
         }
+        this._updateDndStrip();
     }
 
     _refreshVolume() {
@@ -870,13 +1227,16 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
             if (percent === null) {
                 return;
             }
+            this._volumePercent = percent;
             this._volumeSlider.setValue(QuickSettingsHelper.toSliderFraction(percent, 0, 100));
+            this._updateVolumeStrip();
         });
 
         this._runArgs(QuickSettingsHelper.buildMuteGetArgs(), (stdout) => {
             const muted = QuickSettingsHelper.parseMuteState(stdout);
             if (muted !== null) {
                 this._muted = muted;
+                this._updateVolumeStrip();
             }
         });
     }
@@ -919,12 +1279,16 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
             this._wifiEnabled = enabled;
             this._setBadgeActive(this._wifiRow.badge, enabled);
             if (!enabled) {
+                this._wifiSsid = null;
                 this._setLabelIfChanged("wifi", this._wifiRow.subtitle, "Off");
+                this._updateWifiStrip();
                 return;
             }
             this._runArgs(QuickSettingsHelper.buildWifiActiveSsidArgs(), (ssidOut) => {
                 const ssid = QuickSettingsHelper.parseActiveWifiSsid(ssidOut);
+                this._wifiSsid = ssid;
                 this._setLabelIfChanged("wifi", this._wifiRow.subtitle, ssid || "On");
+                this._updateWifiStrip();
             });
         });
     }
@@ -935,6 +1299,7 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
             if (powered === null) {
                 this._bluetoothSupported = false;
                 this._btRow.btn.hide();
+                this._updateBluetoothStrip();
                 return;
             }
             this._bluetoothSupported = true;
@@ -942,6 +1307,7 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
             this._bluetoothEnabled = powered;
             this._setBadgeActive(this._btRow.badge, powered);
             this._setLabelIfChanged("bt", this._btRow.subtitle, powered ? "On" : "Off");
+            this._updateBluetoothStrip();
         });
     }
 
@@ -1066,7 +1432,7 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
     }
 
     on_applet_clicked() {
-        this.menu.toggle();
+        // Individual status buttons handle left-clicks independently.
     }
 
     on_applet_removed_from_panel() {
@@ -1099,6 +1465,22 @@ class BrutalQuickSettingsApplet extends Applet.IconApplet {
         if (this._brightnessChangedId) {
             Gio.DBus.session.signal_unsubscribe(this._brightnessChangedId);
             this._brightnessChangedId = 0;
+        }
+        if (this._stripTimerId !== 0) {
+            GLib.Source.remove(this._stripTimerId);
+            this._stripTimerId = 0;
+        }
+        if (this._upowerChangedId !== 0) {
+            Gio.DBus.system.signal_unsubscribe(this._upowerChangedId);
+            this._upowerChangedId = 0;
+        }
+        if (this._nmChangedId !== 0) {
+            Gio.DBus.system.signal_unsubscribe(this._nmChangedId);
+            this._nmChangedId = 0;
+        }
+        if (this._bluezChangedId !== 0) {
+            Gio.DBus.system.signal_unsubscribe(this._bluezChangedId);
+            this._bluezChangedId = 0;
         }
     }
 }

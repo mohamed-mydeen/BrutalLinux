@@ -91,6 +91,10 @@ var QuickSettingsHelper = class QuickSettingsHelper {
         return ["cinnamon-settings", "sound"];
     }
 
+    static buildPowerSettingsArgs() {
+        return ["cinnamon-settings", "power"];
+    }
+
     static buildXrandrMonitorsArgs() {
         return ["xrandr", "--listmonitors"];
     }
@@ -180,5 +184,151 @@ var QuickSettingsHelper = class QuickSettingsHelper {
             return preset;
         }
         return "sea-blue";
+    }
+
+    static formatBatteryPercent(percent) {
+        if (typeof percent !== "number" || !Number.isFinite(percent)) {
+            return null;
+        }
+        return `${QuickSettingsHelper.clampPercent(percent, 0, 100)}%`;
+    }
+
+    static selectBatteryVisual(percent, state, isPresent) {
+        if (!isPresent || typeof percent !== "number" || !Number.isFinite(percent)) {
+            return {
+                visible: false,
+                iconName: "battery-missing-symbolic",
+                label: "",
+                tone: "neutral",
+                tooltip: "Battery: Unavailable",
+            };
+        }
+
+        const pct = QuickSettingsHelper.clampPercent(percent, 0, 100);
+        const bucket = Math.floor(pct / 10) * 10;
+        const isCharging = state === 1 || state === 5;
+        const isFull = state === 4;
+
+        let iconName;
+        if (isFull || (isCharging && pct >= 99)) {
+            iconName = "battery-full-charged-symbolic";
+        } else if (isCharging) {
+            iconName = `battery-level-${bucket}-charging-symbolic`;
+        } else {
+            iconName = `battery-level-${bucket}-symbolic`;
+        }
+
+        let tone = "neutral";
+        if (isCharging || isFull) {
+            tone = "charging";
+        } else if (pct <= 15) {
+            tone = "critical";
+        } else if (pct <= 25) {
+            tone = "low";
+        }
+
+        const stateText = isFull ? "Charged" : isCharging ? "Charging" : "On Battery";
+        return {
+            visible: true,
+            iconName,
+            label: `${pct}%`,
+            tone,
+            tooltip: `Battery: ${pct}% (${stateText})`,
+        };
+    }
+
+    static selectWifiVisual(enabled, connectedSsid) {
+        if (!enabled) {
+            return {
+                iconName: "network-wireless-offline-symbolic",
+                active: false,
+                tooltip: "Wi-Fi: Off",
+            };
+        }
+        if (typeof connectedSsid === "string" && connectedSsid.trim().length > 0) {
+            const ssid = connectedSsid.trim();
+            return {
+                iconName: "network-wireless-signal-excellent-symbolic",
+                active: true,
+                tooltip: `Wi-Fi: ${ssid}`,
+            };
+        }
+        return {
+            iconName: "network-wireless-offline-symbolic",
+            active: false,
+            tooltip: "Wi-Fi: Disconnected",
+        };
+    }
+
+    static selectBluetoothVisual(supported, enabled) {
+        if (!supported) {
+            return {
+                visible: false,
+                iconName: "bluetooth-disabled-symbolic",
+                active: false,
+                tooltip: "Bluetooth: Unavailable",
+            };
+        }
+        if (enabled) {
+            return {
+                visible: true,
+                iconName: "bluetooth-active-symbolic",
+                active: true,
+                tooltip: "Bluetooth: On",
+            };
+        }
+        return {
+            visible: true,
+            iconName: "bluetooth-disabled-symbolic",
+            active: false,
+            tooltip: "Bluetooth: Off",
+        };
+    }
+
+    static selectVolumeVisual(percent, muted) {
+        const safePct = typeof percent === "number" && Number.isFinite(percent)
+            ? QuickSettingsHelper.clampPercent(percent, 0, 100)
+            : 0;
+        if (muted || safePct === 0) {
+            return {
+                iconName: "audio-volume-muted-symbolic",
+                muted: true,
+                tooltip: muted ? "Volume: Muted" : "Volume: 0%",
+            };
+        }
+        if (safePct <= 33) {
+            return {
+                iconName: "audio-volume-low-symbolic",
+                muted: false,
+                tooltip: `Volume: ${safePct}%`,
+            };
+        }
+        if (safePct <= 66) {
+            return {
+                iconName: "audio-volume-medium-symbolic",
+                muted: false,
+                tooltip: `Volume: ${safePct}%`,
+            };
+        }
+        return {
+            iconName: "audio-volume-high-symbolic",
+            muted: false,
+            tooltip: `Volume: ${safePct}%`,
+        };
+    }
+
+    static selectDndVisual(dndEnabled) {
+        if (dndEnabled) {
+            return {
+                iconName: "notifications-disabled-symbolic",
+                active: true,
+                tooltip: "Do Not Disturb: On",
+            };
+        }
+        return {
+            iconName: "weather-clear-night-symbolic",
+            active: false,
+            tooltip: "Do Not Disturb: Off",
+        };
     }
 };

@@ -315,3 +315,29 @@
   background-color: rgba(255, 255, 255, 0.16);
   color: #F8FAFC;
 }
+
+.brutal-status-strip {
+  spacing: 2px;
+  padding: 0 2px;
+}
+
+.brutal-status-btn {
+  padding: 3px 5px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+
+.brutal-status-btn:hover,
+.brutal-status-btn:focus {
+  background-color: rgba(127, 127, 127, 0.16);
+}
+
+.brutal-status-battery {
+  spacing: 4px;
+}
+
+.brutal-status-battery-label {
+  font-size: 0.88em;
+  font-weight: 600;
+}

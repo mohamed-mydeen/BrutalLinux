@@ -28,7 +28,7 @@ Your previous Cinnamon, GTK, icon, cursor, and wallpaper settings are saved to `
 ## 3. Dock & Applets
 
 - **Bottom Dock (Plank):** `install.py` configures `plank` (`BRUTALinux-Dock-Light` / `BRUTALinux-Dock-Dark`) with centered icons, hover zoom, and intelligent auto-hide.
-- **Control Center (`brutal-quick-settings@brutalinux`):** Enabled on the top panel (replacing standalone Wi-Fi/Sound icons while keeping underlying services running). Right-click → **Configure** to switch accent presets (`Sea Blue`, `Lavender`, `Mint Green`, `Rose Pink`, `Amber`, `Graphite`).
+- **Control Center & Status Strip (`brutal-quick-settings@brutalinux`):** Enabled on the top panel with independent clickable indicators for Battery, Do Not Disturb, Bluetooth, Wi-Fi, Volume, and Control Center (replacing duplicate stock Network/Sound/Power panel applets while keeping underlying services running). Right-click → **Configure** to switch accent presets (`Sea Blue`, `Lavender`, `Mint Green`, `Rose Pink`, `Amber`, `Graphite`).
 - **Clipboard (`brutal-clipboard@brutalinux`):** Installed to `~/.local/share/cinnamon/applets/` and can be enabled anytime in **System Settings → Applets**.
 
 ## 4. Uninstall & Restore

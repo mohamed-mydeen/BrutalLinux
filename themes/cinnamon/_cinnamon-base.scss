@@ -1410,3 +1410,89 @@ StScrollBar {
     }
   }
 }
+
+.applet-box.brutal-status-applet {
+  padding: 0 2px;
+  border-color: transparent;
+
+  &:hover,
+  &:checked {
+    color: $brutal-fg-primary;
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+.brutal-status-strip {
+  spacing: 2px;
+  padding: 0 2px;
+}
+
+.brutal-status-btn {
+  padding: 3px 5px;
+  border-radius: $brutal-radius-sm;
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition-duration: 0;
+
+  &:hover,
+  &:focus {
+    background-color: rgba(128, 128, 128, 0.16);
+    border-color: $brutal-border-subtle;
+  }
+
+  &:active {
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+
+    .brutal-status-icon,
+    .brutal-status-battery-label {
+      color: $brutal-fg-on-accent;
+    }
+  }
+}
+
+.brutal-status-icon {
+  color: $brutal-fg-primary;
+}
+
+.brutal-status-icon-muted {
+  color: $brutal-fg-muted;
+}
+
+.brutal-status-icon-accent {
+  color: $brutal-status-info;
+}
+
+.brutal-status-icon-dnd {
+  color: $brutal-status-warning;
+}
+
+.brutal-status-battery {
+  spacing: 4px;
+  color: $brutal-fg-primary;
+}
+
+.brutal-status-battery-label {
+  font-size: 0.88em;
+  font-weight: 600;
+  color: $brutal-fg-primary;
+}
+
+.brutal-status-tone-charging,
+.brutal-status-tone-charging .brutal-status-icon,
+.brutal-status-tone-charging .brutal-status-battery-label {
+  color: $brutal-status-success;
+}
+
+.brutal-status-tone-low,
+.brutal-status-tone-low .brutal-status-icon,
+.brutal-status-tone-low .brutal-status-battery-label {
+  color: $brutal-status-warning;
+}
+
+.brutal-status-tone-critical,
+.brutal-status-tone-critical .brutal-status-icon,
+.brutal-status-tone-critical .brutal-status-battery-label {
+  color: $brutal-status-danger;
+}

@@ -54,6 +54,9 @@ GSETTINGS_TARGETS = [
     ("org.gnome.desktop.interface", "icon-theme"),
     ("org.gnome.desktop.interface", "cursor-theme"),
     ("org.gnome.desktop.interface", "color-scheme"),
+    ("org.cinnamon.desktop.screensaver", "font-time"),
+    ("org.cinnamon.desktop.screensaver", "font-date"),
+    ("org.cinnamon.desktop.screensaver", "floating-widgets"),
     ("net.launchpad.plank", "enabled-docks"),
     (PLANK_DOCK_SCHEMA, "alignment"),
     (PLANK_DOCK_SCHEMA, "items-alignment"),
@@ -257,6 +260,8 @@ def transform_enabled_applets(raw_value: str, include_quick_settings: bool = Tru
 
     dock_uuids = {"grouped-window-list@cinnamon.org", "window-list@cinnamon.org", "panel-launchers@cinnamon.org"}
     replaced_uuids = {"network@cinnamon.org", "sound@cinnamon.org", "brutal-quick-settings@brutalinux"}
+    if include_quick_settings:
+        replaced_uuids.add("power@cinnamon.org")
 
     for entry in entries:
         parts = entry.split(":", 4)
@@ -375,6 +380,9 @@ def desired_gsettings(
         "org.gnome.desktop.interface::icon-theme": f"'{label}'",
         "org.gnome.desktop.interface::cursor-theme": f"'{cursor_label}'",
         "org.gnome.desktop.interface::color-scheme": f"'{color_scheme}'",
+        "org.cinnamon.desktop.screensaver::font-time": "'Ubuntu Sans Bold 76'",
+        "org.cinnamon.desktop.screensaver::font-date": "'Ubuntu Sans SemiBold 20'",
+        "org.cinnamon.desktop.screensaver::floating-widgets": "false",
         "net.launchpad.plank::enabled-docks": "['dock1']",
         f"{PLANK_DOCK_SCHEMA}::alignment": "'center'",
         f"{PLANK_DOCK_SCHEMA}::items-alignment": "'center'",
