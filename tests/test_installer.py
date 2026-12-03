@@ -62,6 +62,7 @@ INITIAL_SETTINGS = {
     ("org.cinnamon.desktop.interface", "cursor-theme"): "'Bibata-Modern-Classic'",
     ("org.cinnamon.background", "mode"): "'wallpaper'",
     ("org.cinnamon.desktop.background.slideshow", "slideshow-enabled"): "true",
+    ("org.cinnamon.desktop.background.slideshow", "image-source"): "'xml:///usr/share/cinnamon-background-properties/linuxmint-wallpapers.xml'",
     ("org.cinnamon.desktop.background", "picture-uri"): "'file:///usr/share/backgrounds/default.jpg'",
     ("org.cinnamon.desktop.background", "picture-options"): "'zoom'",
     ("org.gnome.desktop.background", "picture-uri"): "'file:///usr/share/backgrounds/default.jpg'",

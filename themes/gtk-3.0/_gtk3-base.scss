@@ -586,6 +586,11 @@ notebook {
   }
 }
 
+.nemo-window notebook,
+.nemo-window notebook > stack {
+  background-color: transparent;
+}
+
 // ---------------------------------------------------------------------------
 // Lists, TreeViews, Sidebars, Infobars, Tooltips
 // ---------------------------------------------------------------------------
@@ -695,7 +700,6 @@ messagedialog {
 }
 
 .nemo-window {
-  background-color: $brutal-bg-canvas;
   color: $brutal-fg-primary;
 
   .nemo-places-sidebar.frame,
@@ -715,8 +719,8 @@ messagedialog {
     }
   }
 
-  .view,
-  iconview {
+  .nemo-window-pane .view,
+  .nemo-window-pane iconview {
     background-color: $brutal-bg-surface;
     color: $brutal-fg-primary;
   }
