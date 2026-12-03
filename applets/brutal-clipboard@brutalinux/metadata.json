@@ -1,0 +1,7 @@
+{
+  "uuid": "brutal-clipboard@brutalinux",
+  "name": "BRUTALinux Clipboard History",
+  "description": "Lightweight Yellow + Black local memory-only clipboard history",
+  "icon": "edit-paste",
+  "max-instances": 1
+}

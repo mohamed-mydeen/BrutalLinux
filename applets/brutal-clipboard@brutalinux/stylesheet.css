@@ -1,0 +1,38 @@
+/* BRUTALinux Clipboard History — Yellow + Black Neo-Brutalist Applet Styles */
+
+.brutal-clipboard-header {
+  background-color: #FFE600;
+  color: #000000;
+  font-weight: bold;
+  border-bottom: 2px solid #000000;
+  padding: 6px 12px;
+}
+
+.brutal-clipboard-item {
+  border-radius: 0px;
+  font-weight: bold;
+}
+
+.brutal-clipboard-item:hover,
+.brutal-clipboard-item:active {
+  background-color: #FFE600;
+  color: #000000;
+}
+
+.brutal-clipboard-empty {
+  color: #525252;
+  font-style: italic;
+}
+
+.brutal-clipboard-clear {
+  background-color: #C81E00;
+  color: #FFFFFF;
+  font-weight: bold;
+  border-top: 2px solid #000000;
+}
+
+.brutal-clipboard-clear:hover,
+.brutal-clipboard-clear:active {
+  background-color: #FFE600;
+  color: #000000;
+}

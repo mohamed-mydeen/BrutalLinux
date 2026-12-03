@@ -1,0 +1,21 @@
+name: BRUTALinux CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install system validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            sassc libxml2-utils libgtk-3-0 python3-gi python3-cairo python3-pil \
+            gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 x11-apps libgtk-3-bin cjs
+      - name: Run security and release checks
+        run: python3 scripts/security-check.py

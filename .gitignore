@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets, Backups & Temp files
+.env
+.env.*
+*.key
+*.pem
+*.bak
+*.orig
+*.tmp
+*.log
+backup.json
+manifest.json
+icon-theme.cache
+
+# Build / Dist artifacts
+dist/
+build/
+*.tar.gz
+*.tar.xz
+*.zip

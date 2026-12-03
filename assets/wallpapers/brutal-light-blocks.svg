@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <pattern id="grid-light" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#E5E1D3" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="3840" height="2160" fill="#FFFDF5"/>
+  <rect width="3840" height="2160" fill="url(#grid-light)"/>
+  <rect x="260" y="260" width="960" height="540" fill="#000000"/>
+  <rect x="220" y="220" width="960" height="540" fill="#FFE600" stroke="#000000" stroke-width="12"/>
+  <rect x="300" y="300" width="220" height="60" fill="#000000"/>
+  <rect x="2520" y="1280" width="1040" height="620" fill="#000000"/>
+  <rect x="2480" y="1240" width="1040" height="620" fill="#FFFFFF" stroke="#000000" stroke-width="12"/>
+  <rect x="2560" y="1320" width="420" height="140" fill="#FFE600" stroke="#000000" stroke-width="8"/>
+  <rect x="1480" y="760" width="880" height="640" fill="#000000"/>
+  <rect x="1440" y="720" width="880" height="640" fill="#000000" stroke="#000000" stroke-width="12"/>
+  <rect x="1520" y="800" width="720" height="480" fill="none" stroke="#FFE600" stroke-width="10"/>
+  <polygon points="2480,220 3520,220 3520,520 2780,520" fill="#FFE600" stroke="#000000" stroke-width="12"/>
+</svg>

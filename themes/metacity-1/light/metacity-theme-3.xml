@@ -1,0 +1,1135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Auto-generated from tokens/tokens.json (light) — do not edit manually. -->
+<metacity_theme>
+<info>
+  <name>BRUTALinux-Light</name>
+  <author>BRUTALinux Contributors</author>
+  <copyright>MIT License</copyright>
+  <date>2026</date>
+  <description>Yellow + Black Neo-Brutalist Light Metacity theme</description>
+</info>
+
+<constant name="C_title_focused" value="#000000"/>
+<constant name="C_title_unfocused" value="#525252"/>
+<constant name="C_wm_bg_focused" value="#FFE600"/>
+<constant name="C_wm_bg_unfocused" value="#FFFDF5"/>
+<constant name="C_wm_border_focused" value="#000000"/>
+<constant name="C_wm_border_unfocused" value="#1F1F1F"/>
+<constant name="C_btn_bg" value="#FFFFFF"/>
+<constant name="C_btn_bg_hover" value="#FFED4A"/>
+<constant name="C_btn_bg_active" value="#000000"/>
+<constant name="C_btn_fg" value="#000000"/>
+<constant name="C_btn_fg_hover" value="#000000"/>
+<constant name="C_btn_fg_active" value="#FFE600"/>
+<constant name="C_btn_shadow" value="#000000"/>
+<constant name="C_close_bg" value="#C81E00"/>
+<constant name="C_close_bg_hover" value="#FF2E00"/>
+<constant name="C_close_fg" value="#FFFFFF"/>
+
+<frame_geometry name="normal" title_scale="medium" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="3"/>
+  <distance name="right_width" value="3"/>
+  <distance name="bottom_height" value="3"/>
+  <distance name="left_titlebar_edge" value="6"/>
+  <distance name="right_titlebar_edge" value="6"/>
+  <distance name="title_vertical_pad" value="6"/>
+  <border name="title_border" left="8" right="8" top="4" bottom="4"/>
+  <border name="button_border" left="0" right="2" top="2" bottom="2"/>
+  <distance name="button_width" value="28"/>
+  <distance name="button_height" value="24"/>
+</frame_geometry>
+
+<frame_geometry name="normal_unfocused" parent="normal"/>
+
+<frame_geometry name="max" parent="normal" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="0"/>
+  <distance name="right_width" value="0"/>
+  <distance name="bottom_height" value="0"/>
+  <distance name="left_titlebar_edge" value="4"/>
+  <distance name="right_titlebar_edge" value="4"/>
+  <distance name="title_vertical_pad" value="5"/>
+</frame_geometry>
+
+<frame_geometry name="tiled_left" parent="normal" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="0"/>
+  <distance name="right_width" value="2"/>
+  <distance name="bottom_height" value="0"/>
+</frame_geometry>
+
+<frame_geometry name="tiled_right" parent="normal" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="2"/>
+  <distance name="right_width" value="0"/>
+  <distance name="bottom_height" value="0"/>
+</frame_geometry>
+
+<frame_geometry name="small" title_scale="small" parent="normal" rounded_top_left="false" rounded_top_right="false">
+  <distance name="title_vertical_pad" value="5"/>
+</frame_geometry>
+
+<frame_geometry name="small_unfocused" parent="small"/>
+
+<frame_geometry name="border" has_title="false" parent="normal" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="3"/>
+  <distance name="right_width" value="3"/>
+  <distance name="bottom_height" value="3"/>
+  <distance name="title_vertical_pad" value="0"/>
+  <border name="title_border" left="0" right="0" top="0" bottom="0"/>
+  <distance name="button_height" value="0"/>
+</frame_geometry>
+
+<frame_geometry name="borderless" has_title="false" parent="border" rounded_top_left="false" rounded_top_right="false">
+  <distance name="left_width" value="0"/>
+  <distance name="right_width" value="0"/>
+  <distance name="bottom_height" value="0"/>
+</frame_geometry>
+
+<frame_geometry name="modal" title_scale="small" hide_buttons="true" parent="small"/>
+<frame_geometry name="attached" title_scale="small" hide_buttons="true" parent="small"/>
+
+<draw_ops name="title_focused">
+  <title x="8 `max` ((width - title_width) / 2)"
+         y="(0 `max` ((height - title_height) / 2))"
+         ellipsize_width="width"
+         color="C_title_focused"/>
+</draw_ops>
+
+<draw_ops name="title_unfocused">
+  <title x="8 `max` ((width - title_width) / 2)"
+         y="(0 `max` ((height - title_height) / 2))"
+         ellipsize_width="width"
+         color="C_title_unfocused"/>
+</draw_ops>
+
+<draw_ops name="titlebar_focused">
+  <rectangle color="C_wm_bg_focused" x="0" y="0" width="width" height="height" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="0" y="height - 2" width="width" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="titlebar_unfocused">
+  <rectangle color="C_wm_bg_unfocused" x="0" y="0" width="width" height="height" filled="true"/>
+  <rectangle color="C_wm_border_unfocused" x="0" y="height - 2" width="width" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="border_focused">
+  <rectangle color="C_wm_border_focused" x="0" y="0" width="width" height="3" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="0" y="0" width="3" height="height" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="width - 3" y="0" width="3" height="height" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="0" y="height - 3" width="width" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="border_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="0" y="0" width="width" height="3" filled="true"/>
+  <rectangle color="C_wm_border_unfocused" x="0" y="0" width="3" height="height" filled="true"/>
+  <rectangle color="C_wm_border_unfocused" x="width - 3" y="0" width="3" height="height" filled="true"/>
+  <rectangle color="C_wm_border_unfocused" x="0" y="height - 3" width="width" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="border_max">
+  <rectangle color="C_wm_border_focused" x="0" y="height - 2" width="width" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="border_tiled_left">
+  <rectangle color="C_wm_border_focused" x="width - 2" y="0" width="2" height="height" filled="true"/>
+</draw_ops>
+
+<draw_ops name="border_tiled_right">
+  <rectangle color="C_wm_border_focused" x="0" y="0" width="2" height="height" filled="true"/>
+</draw_ops>
+
+<draw_ops name="empty_ops"/>
+
+<draw_ops name="close_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_close_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <line color="C_close_fg" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_close_fg" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="close_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_close_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <line color="C_btn_fg_hover" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_btn_fg_hover" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="close_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <line color="C_btn_fg_active" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_btn_fg_active" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="close_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <line color="C_title_unfocused" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_title_unfocused" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="close_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_close_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <line color="C_close_fg" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_close_fg" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="close_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <line color="C_btn_fg_active" x1="10" y1="8" x2="18" y2="16" width="2"/>
+  <line color="C_btn_fg_active" x1="18" y1="8" x2="10" y2="16" width="2"/>
+</draw_ops>
+
+<draw_ops name="maximize_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_btn_fg" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_btn_fg_active" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_title_unfocused" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="maximize_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="10" y="8" width="9" height="9" filled="false"/>
+  <rectangle color="C_btn_fg_active" x="10" y="8" width="9" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="minimize_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="10" y="14" width="9" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_title_unfocused" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_title_unfocused" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="menu_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="8" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="11" width="10" height="2" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="14" width="10" height="2" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="shade_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="8" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unshade_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="9" y="14" width="10" height="3" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="stick_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_focused">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_focused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_focused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_unfocused">
+  <rectangle color="C_wm_border_unfocused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_bg_unfocused" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_title_unfocused" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_unfocused_prelight">
+  <rectangle color="C_btn_shadow" x="6" y="4" width="20" height="20" filled="true"/>
+  <rectangle color="C_wm_border_focused" x="4" y="2" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_hover" x="6" y="4" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_hover" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<draw_ops name="unstick_unfocused_pressed">
+  <rectangle color="C_wm_border_focused" x="5" y="3" width="20" height="20" filled="true"/>
+  <rectangle color="C_btn_bg_active" x="7" y="5" width="16" height="16" filled="true"/>
+  <rectangle color="C_btn_fg_active" x="12" y="10" width="5" height="5" filled="true"/>
+</draw_ops>
+
+<frame_style name="normal_focused" geometry="normal">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_focused"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="normal_unfocused" geometry="normal_unfocused">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_unfocused"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="normal_max_focused" geometry="max">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_max"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="normal_max_unfocused" geometry="max">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_max"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="tiled_left_focused" geometry="tiled_left">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_tiled_left"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="tiled_left_unfocused" geometry="tiled_left">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_tiled_left"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="tiled_right_focused" geometry="tiled_right">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_tiled_right"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="tiled_right_unfocused" geometry="tiled_right">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_tiled_right"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="small_focused" geometry="small">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_focused"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="small_unfocused" geometry="small_unfocused">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_unfocused"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="modal_focused" geometry="modal">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_focused"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="modal_unfocused" geometry="modal">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_unfocused"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="attached_focused" geometry="attached">
+  <piece position="entire_background" draw_ops="titlebar_focused"/>
+  <piece position="titlebar" draw_ops="titlebar_focused"/>
+  <piece position="title" draw_ops="title_focused"/>
+  <piece position="overlay" draw_ops="border_focused"/>
+  <button function="close" state="normal" draw_ops="close_focused"/>
+  <button function="close" state="prelight" draw_ops="close_focused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_focused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_focused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_focused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_focused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_focused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_focused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_focused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_focused"/>
+  <button function="menu" state="prelight" draw_ops="menu_focused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_focused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_focused"/>
+  <button function="shade" state="prelight" draw_ops="shade_focused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_focused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_focused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_focused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_focused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_focused"/>
+  <button function="stick" state="prelight" draw_ops="stick_focused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_focused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_focused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_focused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_focused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="attached_unfocused" geometry="attached">
+  <piece position="entire_background" draw_ops="titlebar_unfocused"/>
+  <piece position="titlebar" draw_ops="titlebar_unfocused"/>
+  <piece position="title" draw_ops="title_unfocused"/>
+  <piece position="overlay" draw_ops="border_unfocused"/>
+  <button function="close" state="normal" draw_ops="close_unfocused"/>
+  <button function="close" state="prelight" draw_ops="close_unfocused_prelight"/>
+  <button function="close" state="pressed" draw_ops="close_unfocused_pressed"/>
+  <button function="maximize" state="normal" draw_ops="maximize_unfocused"/>
+  <button function="maximize" state="prelight" draw_ops="maximize_unfocused_prelight"/>
+  <button function="maximize" state="pressed" draw_ops="maximize_unfocused_pressed"/>
+  <button function="minimize" state="normal" draw_ops="minimize_unfocused"/>
+  <button function="minimize" state="prelight" draw_ops="minimize_unfocused_prelight"/>
+  <button function="minimize" state="pressed" draw_ops="minimize_unfocused_pressed"/>
+  <button function="menu" state="normal" draw_ops="menu_unfocused"/>
+  <button function="menu" state="prelight" draw_ops="menu_unfocused_prelight"/>
+  <button function="menu" state="pressed" draw_ops="menu_unfocused_pressed"/>
+  <button function="shade" state="normal" draw_ops="shade_unfocused"/>
+  <button function="shade" state="prelight" draw_ops="shade_unfocused_prelight"/>
+  <button function="shade" state="pressed" draw_ops="shade_unfocused_pressed"/>
+  <button function="unshade" state="normal" draw_ops="unshade_unfocused"/>
+  <button function="unshade" state="prelight" draw_ops="unshade_unfocused_prelight"/>
+  <button function="unshade" state="pressed" draw_ops="unshade_unfocused_pressed"/>
+  <button function="stick" state="normal" draw_ops="stick_unfocused"/>
+  <button function="stick" state="prelight" draw_ops="stick_unfocused_prelight"/>
+  <button function="stick" state="pressed" draw_ops="stick_unfocused_pressed"/>
+  <button function="unstick" state="normal" draw_ops="unstick_unfocused"/>
+  <button function="unstick" state="prelight" draw_ops="unstick_unfocused_prelight"/>
+  <button function="unstick" state="pressed" draw_ops="unstick_unfocused_pressed"/>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="border_focused_style" geometry="border">
+  <piece position="entire_background" draw_ops="empty_ops"/>
+  <piece position="overlay" draw_ops="border_focused"/>
+  <button function="close" state="normal"><draw_ops/></button>
+  <button function="close" state="pressed"><draw_ops/></button>
+  <button function="maximize" state="normal"><draw_ops/></button>
+  <button function="maximize" state="pressed"><draw_ops/></button>
+  <button function="minimize" state="normal"><draw_ops/></button>
+  <button function="minimize" state="pressed"><draw_ops/></button>
+  <button function="menu" state="normal"><draw_ops/></button>
+  <button function="menu" state="pressed"><draw_ops/></button>
+  <button function="shade" state="normal"><draw_ops/></button>
+  <button function="shade" state="pressed"><draw_ops/></button>
+  <button function="unshade" state="normal"><draw_ops/></button>
+  <button function="unshade" state="pressed"><draw_ops/></button>
+  <button function="stick" state="normal"><draw_ops/></button>
+  <button function="stick" state="pressed"><draw_ops/></button>
+  <button function="unstick" state="normal"><draw_ops/></button>
+  <button function="unstick" state="pressed"><draw_ops/></button>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="border_unfocused_style" geometry="border">
+  <piece position="entire_background" draw_ops="empty_ops"/>
+  <piece position="overlay" draw_ops="border_unfocused"/>
+  <button function="close" state="normal"><draw_ops/></button>
+  <button function="close" state="pressed"><draw_ops/></button>
+  <button function="maximize" state="normal"><draw_ops/></button>
+  <button function="maximize" state="pressed"><draw_ops/></button>
+  <button function="minimize" state="normal"><draw_ops/></button>
+  <button function="minimize" state="pressed"><draw_ops/></button>
+  <button function="menu" state="normal"><draw_ops/></button>
+  <button function="menu" state="pressed"><draw_ops/></button>
+  <button function="shade" state="normal"><draw_ops/></button>
+  <button function="shade" state="pressed"><draw_ops/></button>
+  <button function="unshade" state="normal"><draw_ops/></button>
+  <button function="unshade" state="pressed"><draw_ops/></button>
+  <button function="stick" state="normal"><draw_ops/></button>
+  <button function="stick" state="pressed"><draw_ops/></button>
+  <button function="unstick" state="normal"><draw_ops/></button>
+  <button function="unstick" state="pressed"><draw_ops/></button>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="borderless" geometry="borderless">
+  <piece position="entire_background" draw_ops="empty_ops"/>
+  <button function="close" state="normal"><draw_ops/></button>
+  <button function="close" state="pressed"><draw_ops/></button>
+  <button function="maximize" state="normal"><draw_ops/></button>
+  <button function="maximize" state="pressed"><draw_ops/></button>
+  <button function="minimize" state="normal"><draw_ops/></button>
+  <button function="minimize" state="pressed"><draw_ops/></button>
+  <button function="menu" state="normal"><draw_ops/></button>
+  <button function="menu" state="pressed"><draw_ops/></button>
+  <button function="shade" state="normal"><draw_ops/></button>
+  <button function="shade" state="pressed"><draw_ops/></button>
+  <button function="unshade" state="normal"><draw_ops/></button>
+  <button function="unshade" state="pressed"><draw_ops/></button>
+  <button function="stick" state="normal"><draw_ops/></button>
+  <button function="stick" state="pressed"><draw_ops/></button>
+  <button function="unstick" state="normal"><draw_ops/></button>
+  <button function="unstick" state="pressed"><draw_ops/></button>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style name="blank" geometry="normal">
+  <button function="close" state="normal"><draw_ops/></button>
+  <button function="close" state="pressed"><draw_ops/></button>
+  <button function="maximize" state="normal"><draw_ops/></button>
+  <button function="maximize" state="pressed"><draw_ops/></button>
+  <button function="minimize" state="normal"><draw_ops/></button>
+  <button function="minimize" state="pressed"><draw_ops/></button>
+  <button function="menu" state="normal"><draw_ops/></button>
+  <button function="menu" state="pressed"><draw_ops/></button>
+  <button function="shade" state="normal"><draw_ops/></button>
+  <button function="shade" state="pressed"><draw_ops/></button>
+  <button function="unshade" state="normal"><draw_ops/></button>
+  <button function="unshade" state="pressed"><draw_ops/></button>
+  <button function="stick" state="normal"><draw_ops/></button>
+  <button function="stick" state="pressed"><draw_ops/></button>
+  <button function="unstick" state="normal"><draw_ops/></button>
+  <button function="unstick" state="pressed"><draw_ops/></button>
+  <button function="above" state="normal"><draw_ops/></button>
+  <button function="above" state="pressed"><draw_ops/></button>
+  <button function="unabove" state="normal"><draw_ops/></button>
+  <button function="unabove" state="pressed"><draw_ops/></button>
+</frame_style>
+
+<frame_style_set name="normal_style_set">
+  <frame focus="yes" state="normal" resize="both" style="normal_focused"/>
+  <frame focus="no" state="normal" resize="both" style="normal_unfocused"/>
+  <frame focus="yes" state="maximized" style="normal_max_focused"/>
+  <frame focus="no" state="maximized" style="normal_max_unfocused"/>
+  <frame focus="yes" state="shaded" style="normal_focused"/>
+  <frame focus="no" state="shaded" style="normal_unfocused"/>
+  <frame focus="yes" state="maximized_and_shaded" style="normal_max_focused"/>
+  <frame focus="no" state="maximized_and_shaded" style="normal_max_unfocused"/>
+  <frame version=">= 3.3" focus="yes" state="tiled_left" style="tiled_left_focused"/>
+  <frame version=">= 3.3" focus="no" state="tiled_left" style="tiled_left_unfocused"/>
+  <frame version=">= 3.3" focus="yes" state="tiled_right" style="tiled_right_focused"/>
+  <frame version=">= 3.3" focus="no" state="tiled_right" style="tiled_right_unfocused"/>
+  <frame version=">= 3.3" focus="yes" state="tiled_left_and_shaded" style="tiled_left_focused"/>
+  <frame version=">= 3.3" focus="no" state="tiled_left_and_shaded" style="tiled_left_unfocused"/>
+  <frame version=">= 3.3" focus="yes" state="tiled_right_and_shaded" style="tiled_right_focused"/>
+  <frame version=">= 3.3" focus="no" state="tiled_right_and_shaded" style="tiled_right_unfocused"/>
+</frame_style_set>
+
+<frame_style_set name="utility_style_set">
+  <frame focus="yes" state="normal" resize="both" style="small_focused"/>
+  <frame focus="no" state="normal" resize="both" style="small_unfocused"/>
+  <frame focus="yes" state="maximized" style="blank"/>
+  <frame focus="no" state="maximized" style="blank"/>
+  <frame focus="yes" state="shaded" style="small_focused"/>
+  <frame focus="no" state="shaded" style="small_unfocused"/>
+  <frame focus="yes" state="maximized_and_shaded" style="blank"/>
+  <frame focus="no" state="maximized_and_shaded" style="blank"/>
+</frame_style_set>
+
+<frame_style_set name="modal_style_set">
+  <frame focus="yes" state="normal" resize="both" style="modal_focused"/>
+  <frame focus="no" state="normal" resize="both" style="modal_unfocused"/>
+  <frame focus="yes" state="maximized" style="blank"/>
+  <frame focus="no" state="maximized" style="blank"/>
+  <frame focus="yes" state="shaded" style="modal_focused"/>
+  <frame focus="no" state="shaded" style="modal_unfocused"/>
+  <frame focus="yes" state="maximized_and_shaded" style="blank"/>
+  <frame focus="no" state="maximized_and_shaded" style="blank"/>
+</frame_style_set>
+
+<frame_style_set name="attached_style_set">
+  <frame focus="yes" state="normal" resize="both" style="attached_focused"/>
+  <frame focus="no" state="normal" resize="both" style="attached_unfocused"/>
+  <frame focus="yes" state="maximized" style="blank"/>
+  <frame focus="no" state="maximized" style="blank"/>
+  <frame focus="yes" state="shaded" style="blank"/>
+  <frame focus="no" state="shaded" style="blank"/>
+  <frame focus="yes" state="maximized_and_shaded" style="blank"/>
+  <frame focus="no" state="maximized_and_shaded" style="blank"/>
+</frame_style_set>
+
+<frame_style_set name="border_style_set">
+  <frame focus="yes" state="normal" resize="both" style="border_focused_style"/>
+  <frame focus="no" state="normal" resize="both" style="border_unfocused_style"/>
+  <frame focus="yes" state="maximized" style="borderless"/>
+  <frame focus="no" state="maximized" style="borderless"/>
+  <frame focus="yes" state="shaded" style="blank"/>
+  <frame focus="no" state="shaded" style="blank"/>
+  <frame focus="yes" state="maximized_and_shaded" style="blank"/>
+  <frame focus="no" state="maximized_and_shaded" style="blank"/>
+</frame_style_set>
+
+<window type="normal" style_set="normal_style_set"/>
+<window type="dialog" style_set="normal_style_set"/>
+<window type="modal_dialog" style_set="modal_style_set"/>
+<window type="menu" style_set="utility_style_set"/>
+<window type="utility" style_set="utility_style_set"/>
+<window type="border" style_set="border_style_set"/>
+<window version=">= 3.2" type="attached" style_set="attached_style_set"/>
+
+</metacity_theme>

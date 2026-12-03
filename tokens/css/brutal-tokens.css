@@ -1,0 +1,118 @@
+/* Auto-generated from tokens/tokens.json — do not edit manually. */
+
+:root {
+  --brutal-color-yellow-300: #FFF380;
+  --brutal-color-yellow-400: #FFED4A;
+  --brutal-color-yellow-500: #FFE600;
+  --brutal-color-yellow-600: #E6CF00;
+  --brutal-color-black-pure: #000000;
+  --brutal-color-black-ink: #0A0A0A;
+  --brutal-color-black-charcoal: #141414;
+  --brutal-color-black-slate: #1F1F1F;
+  --brutal-color-black-muted: #2E2E2E;
+  --brutal-color-white-pure: #FFFFFF;
+  --brutal-color-white-paper: #FFFDF5;
+  --brutal-color-white-surface: #F5F2E6;
+  --brutal-color-white-muted: #E5E1D3;
+  --brutal-border-width-sm: 2px;
+  --brutal-border-width-md: 3px;
+  --brutal-border-width-lg: 4px;
+  --brutal-border-radius-none: 0px;
+  --brutal-border-radius-sm: 2px;
+  --brutal-border-radius-md: 4px;
+  --brutal-spacing-xs: 4px;
+  --brutal-spacing-sm: 8px;
+  --brutal-spacing-md: 12px;
+  --brutal-spacing-lg: 16px;
+  --brutal-spacing-xl: 24px;
+  --brutal-spacing-2xl: 32px;
+  --brutal-typography-font-sans: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --brutal-typography-font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --brutal-typography-weight-medium: 500;
+  --brutal-typography-weight-bold: 700;
+  --brutal-typography-weight-black: 800;
+}
+
+:root,
+[data-theme="light"] {
+  --brutal-bg-canvas: #FFFDF5;
+  --brutal-bg-surface: #FFFFFF;
+  --brutal-bg-surface-alt: #F5F2E6;
+  --brutal-bg-accent: #FFE600;
+  --brutal-bg-accent-hover: #FFED4A;
+  --brutal-bg-inverse: #0A0A0A;
+  --brutal-fg-primary: #0A0A0A;
+  --brutal-fg-secondary: #2E2E2E;
+  --brutal-fg-muted: #525252;
+  --brutal-fg-on-accent: #000000;
+  --brutal-fg-on-inverse: #FFE600;
+  --brutal-fg-on-danger: #FFFFFF;
+  --brutal-border-primary: #000000;
+  --brutal-border-subtle: #1F1F1F;
+  --brutal-border-accent: #000000;
+  --brutal-shadow-color: #000000;
+  --brutal-shadow-sm: 2px 2px 0px #000000;
+  --brutal-shadow-md: 4px 4px 0px #000000;
+  --brutal-shadow-lg: 6px 6px 0px #000000;
+  --brutal-focus-ring: #000000;
+  --brutal-status-danger: #C81E00;
+  --brutal-status-success: #007A33;
+  --brutal-status-info: #0044CC;
+  --brutal-status-warning: #9E4F00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brutal-bg-canvas: #0A0A0A;
+    --brutal-bg-surface: #141414;
+    --brutal-bg-surface-alt: #1F1F1F;
+    --brutal-bg-accent: #FFE600;
+    --brutal-bg-accent-hover: #FFED4A;
+    --brutal-bg-inverse: #FFE600;
+    --brutal-fg-primary: #FFFDF5;
+    --brutal-fg-secondary: #E5E1D3;
+    --brutal-fg-muted: #A3A3A3;
+    --brutal-fg-on-accent: #000000;
+    --brutal-fg-on-inverse: #000000;
+    --brutal-fg-on-danger: #000000;
+    --brutal-border-primary: #FFE600;
+    --brutal-border-subtle: #3D3D3D;
+    --brutal-border-accent: #FFE600;
+    --brutal-shadow-color: #FFE600;
+    --brutal-shadow-sm: 2px 2px 0px #FFE600;
+    --brutal-shadow-md: 4px 4px 0px #FFE600;
+    --brutal-shadow-lg: 6px 6px 0px #FFE600;
+    --brutal-focus-ring: #FFE600;
+    --brutal-status-danger: #FF4D2E;
+    --brutal-status-success: #00E676;
+    --brutal-status-info: #4D94FF;
+    --brutal-status-warning: #FFB300;
+  }
+}
+
+[data-theme="dark"] {
+  --brutal-bg-canvas: #0A0A0A;
+  --brutal-bg-surface: #141414;
+  --brutal-bg-surface-alt: #1F1F1F;
+  --brutal-bg-accent: #FFE600;
+  --brutal-bg-accent-hover: #FFED4A;
+  --brutal-bg-inverse: #FFE600;
+  --brutal-fg-primary: #FFFDF5;
+  --brutal-fg-secondary: #E5E1D3;
+  --brutal-fg-muted: #A3A3A3;
+  --brutal-fg-on-accent: #000000;
+  --brutal-fg-on-inverse: #000000;
+  --brutal-fg-on-danger: #000000;
+  --brutal-border-primary: #FFE600;
+  --brutal-border-subtle: #3D3D3D;
+  --brutal-border-accent: #FFE600;
+  --brutal-shadow-color: #FFE600;
+  --brutal-shadow-sm: 2px 2px 0px #FFE600;
+  --brutal-shadow-md: 4px 4px 0px #FFE600;
+  --brutal-shadow-lg: 6px 6px 0px #FFE600;
+  --brutal-focus-ring: #FFE600;
+  --brutal-status-danger: #FF4D2E;
+  --brutal-status-success: #00E676;
+  --brutal-status-info: #4D94FF;
+  --brutal-status-warning: #FFB300;
+}

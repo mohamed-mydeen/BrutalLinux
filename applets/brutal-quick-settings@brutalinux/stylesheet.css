@@ -1,0 +1,24 @@
+/* BRUTALinux Quick Settings — Yellow + Black Neo-Brutalist Applet Styles */
+
+.brutal-qs-header {
+  background-color: #FFE600;
+  color: #000000;
+  font-weight: bold;
+  border-bottom: 2px solid #000000;
+  padding: 6px 12px;
+}
+
+.brutal-qs-label {
+  font-weight: bold;
+}
+
+.brutal-qs-shortcut {
+  font-weight: bold;
+  border-top: 2px solid #000000;
+}
+
+.brutal-qs-shortcut:hover,
+.brutal-qs-shortcut:active {
+  background-color: #FFE600;
+  color: #000000;
+}

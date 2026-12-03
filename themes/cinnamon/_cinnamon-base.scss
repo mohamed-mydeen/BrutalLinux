@@ -1,0 +1,917 @@
+// BRUTALinux — Shared Neo-Brutalist Cinnamon Stylesheet
+// Expects theme variables from _tokens.scss (generated from tokens/tokens.json).
+
+stage {
+  font-family: $brutal-font-sans;
+  color: $brutal-fg-primary;
+}
+
+.label-shadow {
+  color: rgba(0, 0, 0, 0);
+}
+
+// ---------------------------------------------------------------------------
+// Buttons & Interactive Controls
+// ---------------------------------------------------------------------------
+
+.sound-button,
+.modal-dialog-button-box .modal-dialog-button,
+.notification-button,
+.notification-icon-button,
+.popup-menu #notification .notification-button,
+.popup-menu #notification .notification-icon-button {
+  min-height: 22px;
+  padding: 6px 20px;
+  transition-duration: 0;
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+
+  &:focus {
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-focus-ring;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:active {
+    color: $brutal-fg-on-inverse;
+    background-color: $brutal-bg-inverse;
+    border-color: $brutal-border-primary;
+    box-shadow: none;
+  }
+
+  &:insensitive {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Entries & Search Inputs
+// ---------------------------------------------------------------------------
+
+#appmenu-search-entry,
+#menu-search-entry,
+.popup-menu #notification StEntry,
+.run-dialog-entry {
+  padding: 8px 10px;
+  caret-size: 2px;
+  caret-color: $brutal-fg-primary;
+  selection-background-color: $brutal-bg-accent;
+  selected-color: $brutal-fg-on-accent;
+  transition-duration: 0;
+  font-weight: bold;
+  border-radius: $brutal-radius-none;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  box-shadow: $brutal-shadow-sm;
+
+  &:focus,
+  &:hover {
+    background-color: $brutal-bg-surface;
+    border-color: $brutal-focus-ring;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:insensitive {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+
+  StIcon.capslock-warning {
+    icon-size: 16px;
+    warning-color: $brutal-status-warning;
+    padding: 0 4px;
+  }
+}
+
+.notification StEntry {
+  padding: 7px 10px;
+  caret-size: 2px;
+  caret-color: $brutal-fg-primary;
+  selection-background-color: $brutal-bg-accent;
+  selected-color: $brutal-fg-on-accent;
+  border-radius: $brutal-radius-none;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface-alt;
+  border: $brutal-border-sm solid $brutal-border-primary;
+
+  &:focus {
+    background-color: $brutal-bg-surface;
+    border-color: $brutal-focus-ring;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Scrollbars, Separators, Sliders
+// ---------------------------------------------------------------------------
+
+StScrollView.vfade {
+  -st-vfade-offset: 0px;
+}
+
+StScrollView.hfade {
+  -st-hfade-offset: 0px;
+}
+
+StScrollBar {
+  padding: 4px;
+
+  StScrollView & {
+    min-width: 10px;
+    min-height: 10px;
+  }
+
+  StBin#trough {
+    background-color: $brutal-bg-surface-alt;
+    border: 1px solid $brutal-border-subtle;
+    border-radius: $brutal-radius-none;
+  }
+
+  StButton#vhandle,
+  StButton#hhandle {
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-fg-muted;
+    border: 1px solid $brutal-border-primary;
+    margin: 0px;
+
+    &:hover,
+    &:active {
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+.separator {
+  -gradient-height: 2px;
+  -gradient-start: $brutal-border-primary;
+  -gradient-end: $brutal-border-primary;
+  -margin-horizontal: 1em;
+  height: 1em;
+}
+
+.popup-slider-menu-item,
+.slider {
+  -slider-height: 0.45em;
+  -slider-background-color: $brutal-bg-surface-alt;
+  -slider-border-color: $brutal-border-primary;
+  -slider-active-background-color: $brutal-bg-accent;
+  -slider-active-border-color: $brutal-border-primary;
+  -slider-border-width: 2px;
+  -slider-handle-radius: 0.5em;
+  height: 1.1em;
+  min-width: 15em;
+  border: 0 solid transparent;
+  border-right-width: 1px;
+  border-left-width: 5px;
+}
+
+// ---------------------------------------------------------------------------
+// Checkboxes, Radio Buttons, Switches, Links
+// ---------------------------------------------------------------------------
+
+.check-box CinnamonGenericContainer {
+  spacing: 0.4em;
+  min-height: 28px;
+  padding-top: 2px;
+}
+
+.check-box StLabel {
+  font-weight: bold;
+}
+
+.check-box StBin {
+  width: 18px;
+  height: 18px;
+  background-image: url("assets/checkbox-unchecked.svg");
+}
+
+.check-box:focus StBin {
+  background-image: url("assets/checkbox-unchecked-focused.svg");
+}
+
+.check-box:checked StBin {
+  background-image: url("assets/checkbox-checked.svg");
+}
+
+.check-box:focus:checked StBin {
+  background-image: url("assets/checkbox-checked-focused.svg");
+}
+
+.radiobutton CinnamonGenericContainer {
+  spacing: 0.4em;
+  height: 28px;
+  padding-top: 2px;
+}
+
+.radiobutton StLabel {
+  padding-top: 2px;
+  font-weight: bold;
+}
+
+.radiobutton StBin {
+  width: 18px;
+  height: 18px;
+  background-image: url("assets/checkbox-unchecked.svg");
+}
+
+.radiobutton:focus StBin {
+  background-image: url("assets/checkbox-unchecked-focused.svg");
+}
+
+.radiobutton:checked StBin {
+  background-image: url("assets/checkbox-checked.svg");
+}
+
+.radiobutton:focus:checked StBin {
+  background-image: url("assets/checkbox-checked-focused.svg");
+}
+
+.toggle-switch {
+  width: 48px;
+  height: 22px;
+  background-size: contain;
+}
+
+.toggle-switch-us,
+.toggle-switch-intl {
+  background-image: url("assets/switch-off.svg");
+
+  &:checked {
+    background-image: url("assets/switch-on.svg");
+  }
+}
+
+.cinnamon-link {
+  color: $brutal-status-info;
+  font-weight: bold;
+  text-decoration: underline;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tooltips & Looking Glass
+// ---------------------------------------------------------------------------
+
+#Tooltip {
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 6px 12px;
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+  font-size: 1em;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: $brutal-shadow-sm;
+}
+
+#LookingGlassDialog {
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface;
+  spacing: 6px;
+  padding: 10px;
+  box-shadow: $brutal-shadow-lg;
+}
+
+// ---------------------------------------------------------------------------
+// Menus & Popups
+// ---------------------------------------------------------------------------
+
+.menu {
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface;
+  box-shadow: $brutal-shadow-lg;
+}
+
+.popup-sub-menu {
+  background-color: $brutal-bg-surface-alt;
+  border-top: $brutal-border-sm solid $brutal-border-primary;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  box-shadow: none;
+
+  .popup-menu-item:ltr {
+    padding-right: 1.75em;
+  }
+
+  .popup-menu-item:rtl {
+    padding-left: 1.75em;
+  }
+}
+
+.popup-menu-content {
+  padding: 0.75em 0;
+}
+
+.popup-menu-item {
+  padding: 0.5em 1.5em;
+  spacing: 0.9em;
+  font-weight: bold;
+
+  &:active {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+
+  &:insensitive {
+    color: $brutal-fg-muted;
+    background: none;
+  }
+}
+
+.popup-inactive-menu-item {
+  color: $brutal-fg-muted;
+}
+
+.popup-menu {
+  color: $brutal-fg-primary;
+}
+
+.popup-menu-arrow,
+.popup-menu-icon {
+  icon-size: 16px;
+}
+
+.popup-menu-boxpointer {
+  -arrow-border-radius: 0px;
+  -arrow-background-color: $brutal-bg-surface;
+  -arrow-border-width: 3px;
+  -arrow-border-color: $brutal-border-primary;
+  -arrow-base: 18px;
+  -arrow-rise: 8px;
+  -boxpointer-gap: 4px;
+}
+
+.popup-combo-menu {
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface;
+  box-shadow: $brutal-shadow-md;
+  padding: 0.75em 0;
+}
+
+.popup-combobox-item {
+  spacing: 0.9em;
+  padding: 0.45em 1.5em;
+}
+
+.popup-separator-menu-item {
+  -gradient-height: 2px;
+  -gradient-start: $brutal-border-primary;
+  -gradient-end: $brutal-border-primary;
+  -margin-horizontal: 0;
+  height: 2px;
+}
+
+.popup-subtitle-menu-item,
+.popup-alternating-menu-item:alternate {
+  font-weight: bold;
+}
+
+.popup-device-menu-item,
+.nm-menu-item-icons {
+  spacing: 0.5em;
+}
+
+// ---------------------------------------------------------------------------
+// Panel & Applets
+// ---------------------------------------------------------------------------
+
+#panel {
+  font-weight: bold;
+  height: 40px;
+  width: 36px;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-canvas;
+
+  &:highlight {
+    border-image: none;
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+}
+
+.panel-top {
+  border-bottom: $brutal-border-md solid $brutal-border-primary;
+}
+
+.panel-bottom {
+  border-top: $brutal-border-md solid $brutal-border-primary;
+}
+
+.panel-left {
+  border-right: $brutal-border-md solid $brutal-border-primary;
+}
+
+.panel-right {
+  border-left: $brutal-border-md solid $brutal-border-primary;
+}
+
+#panelLeft,
+.panelLeft,
+#panelCenter,
+.panelCenter {
+  spacing: 4px;
+}
+
+#panelRight:ltr {
+  padding-left: 4px;
+  spacing: 4px;
+}
+
+#panelRight:rtl {
+  padding-right: 4px;
+  spacing: 4px;
+}
+
+.panel-dummy {
+  border: $brutal-border-sm solid $brutal-border-primary;
+  background-color: $brutal-bg-accent;
+}
+
+.panel-button,
+.panel-status-button {
+  -natural-hpadding: 8px;
+  -minimum-hpadding: 6px;
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  transition-duration: 0;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+}
+
+.system-status-icon {
+  icon-size: 16px;
+  padding: 0 2px;
+}
+
+.applet-separator {
+  padding: 4px 2px;
+}
+
+.applet-separator-line {
+  width: 2px;
+  background-color: $brutal-border-primary;
+}
+
+.applet-box {
+  padding: 0 8px;
+  spacing: 4px;
+  color: $brutal-fg-primary;
+  font-weight: bold;
+  border: 2px solid transparent;
+  transition-duration: 0;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+  }
+
+  &:checked {
+    color: $brutal-fg-on-inverse;
+    background-color: $brutal-bg-inverse;
+    border-color: $brutal-border-primary;
+  }
+}
+
+.applet-label {
+  font-weight: bold;
+}
+
+.applet-icon {
+  icon-size: 18px;
+}
+
+// ---------------------------------------------------------------------------
+// Window List & Grouped Window List
+// ---------------------------------------------------------------------------
+
+.window-list-box,
+.grouped-window-list-box {
+  spacing: 4px;
+  padding: 3px 4px;
+}
+
+.window-list-item-box,
+.grouped-window-list-item-box {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 0 8px;
+  spacing: 6px;
+  font-weight: bold;
+  transition-duration: 0;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+
+  &:active,
+  &:checked,
+  &:focus {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+    box-shadow: $brutal-shadow-sm;
+  }
+}
+
+.window-list-item-demands-attention,
+.grouped-window-list-item-demands-attention {
+  color: $brutal-fg-on-danger;
+  background-color: $brutal-status-danger;
+  border: $brutal-border-sm solid $brutal-border-primary;
+}
+
+.grouped-window-list-badge {
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-inverse;
+  color: $brutal-fg-on-inverse;
+  border: 1px solid $brutal-border-primary;
+  font-weight: bold;
+}
+
+.grouped-window-list-number-label {
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.window-list-preview,
+.grouped-window-list-thumbnail-menu {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 8px;
+  box-shadow: $brutal-shadow-md;
+}
+
+.grouped-window-list-thumbnail-label {
+  font-weight: bold;
+  padding-top: 4px;
+}
+
+.grouped-window-list-thumbnail-alert {
+  background-color: $brutal-status-danger;
+}
+
+// ---------------------------------------------------------------------------
+// Application Menu
+// ---------------------------------------------------------------------------
+
+.menu-favorites-box {
+  padding: 8px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  background-color: $brutal-bg-surface-alt;
+}
+
+.menu-favorites-button,
+.menu-places-button,
+.menu-category-button,
+.menu-application-button {
+  padding: 7px 10px;
+  border: 2px solid transparent;
+  border-radius: $brutal-radius-none;
+  font-weight: bold;
+
+  &:hover,
+  &-selected {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    box-shadow: $brutal-shadow-sm;
+  }
+}
+
+.menu-applications-inner-box,
+.menu-applications-outer-box,
+.menu-categories-box,
+.menu-places-box {
+  padding: 6px;
+}
+
+.menu-selected-app-box {
+  padding: 10px 14px 4px 14px;
+  border-top: $brutal-border-sm solid $brutal-border-primary;
+}
+
+.menu-selected-app-title {
+  font-weight: bold;
+}
+
+.menu-selected-app-description {
+  font-size: 0.9em;
+  color: $brutal-fg-muted;
+}
+
+.menu-search-box:ltr,
+.menu-search-box-rtl {
+  padding: 0 8px 8px 8px;
+}
+
+// ---------------------------------------------------------------------------
+// Calendar & Events
+// ---------------------------------------------------------------------------
+
+.calendar {
+  padding: 6px;
+  spacing-rows: 2px;
+  spacing-columns: 2px;
+}
+
+.calendar-main-box {
+  margin: 0 8px;
+}
+
+.calendar-events-main-box {
+  height: 260px;
+  margin-left: 8px;
+  padding: 10px;
+  background-color: $brutal-bg-surface-alt;
+  border: $brutal-border-sm solid $brutal-border-primary;
+}
+
+.calendar-events-date-label,
+.calendar-month-label,
+.calendar-today-day-label,
+.calendar-today-date-label {
+  font-weight: bold;
+  color: $brutal-fg-primary;
+}
+
+.calendar-change-month-back,
+.calendar-change-month-forward {
+  width: 20px;
+  height: 20px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  background-color: $brutal-bg-surface;
+
+  &:hover {
+    background-color: $brutal-bg-accent;
+  }
+}
+
+.calendar-day-base {
+  font-size: 0.95em;
+  font-weight: bold;
+  text-align: center;
+  width: 2.3em;
+  height: 2.3em;
+  border: 1px solid $brutal-border-subtle;
+}
+
+.calendar-day-heading {
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  border: none;
+}
+
+.calendar-today {
+  color: $brutal-fg-on-accent;
+  background-color: $brutal-bg-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+}
+
+.calendar-other-month-day {
+  color: $brutal-fg-muted;
+}
+
+.calendar-event-button {
+  border: $brutal-border-sm solid $brutal-border-primary;
+  background-color: $brutal-bg-surface;
+  padding: 6px;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+}
+
+.calendar-event-color-strip {
+  width: 4px;
+  background-color: $brutal-bg-accent;
+}
+
+.calendar-day-event-dot {
+  width: 4px;
+  height: 4px;
+  background-color: $brutal-border-primary;
+}
+
+// ---------------------------------------------------------------------------
+// Notifications, OSD & Modal Dialogs
+// ---------------------------------------------------------------------------
+
+.notification,
+#notification {
+  font-size: 1em;
+  padding: 12px;
+  spacing-rows: 8px;
+  spacing-columns: 10px;
+  border-radius: $brutal-radius-none;
+  border: $brutal-border-md solid $brutal-border-primary;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  box-shadow: $brutal-shadow-lg;
+}
+
+.osd-window,
+.info-osd,
+.workspace-osd {
+  padding: 18px 24px;
+  spacing: 10px;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  font-weight: bold;
+  box-shadow: $brutal-shadow-lg;
+}
+
+.modal-dialog {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 20px;
+  box-shadow: $brutal-shadow-lg;
+}
+
+.modal-dialog-button-box {
+  spacing: 12px;
+  padding-top: 16px;
+}
+
+.run-dialog {
+  padding: 18px 22px;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-lg;
+}
+
+.run-dialog-label {
+  font-weight: bold;
+  padding-bottom: 6px;
+}
+
+.run-dialog-error-label {
+  color: $brutal-status-danger;
+  font-weight: bold;
+}
+
+// ---------------------------------------------------------------------------
+// Alt-Tab Switcher & Expo / Overview
+// ---------------------------------------------------------------------------
+
+.switcher-list {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 16px;
+  box-shadow: $brutal-shadow-lg;
+
+  .item-box {
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: $brutal-radius-none;
+
+    &:selected {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+      border: $brutal-border-sm solid $brutal-border-primary;
+      box-shadow: $brutal-shadow-sm;
+    }
+  }
+}
+
+#overview {
+  spacing: 12px;
+}
+
+.window-caption {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  padding: 4px 10px;
+  font-weight: bold;
+  box-shadow: $brutal-shadow-sm;
+}
+
+.window-border {
+  border: $brutal-border-lg solid $brutal-border-accent;
+  border-radius: $brutal-radius-none;
+  background-color: rgba(255, 230, 0, 0.12);
+}
+
+.workspace-thumbnails {
+  spacing: 14px;
+}
+
+.workspace-add-button {
+  border: $brutal-border-md solid $brutal-border-primary;
+  background-color: $brutal-bg-surface;
+  border-radius: $brutal-radius-none;
+  width: 38px;
+  height: 64px;
+  box-shadow: $brutal-shadow-sm;
+
+  &:hover {
+    background-color: $brutal-bg-accent;
+  }
+}
+
+.expo-workspaces-name-entry,
+.expo-workspaces-name-entry#selected {
+  padding: 6px 12px;
+  border-radius: $brutal-radius-none;
+  color: $brutal-fg-on-accent;
+  background-color: $brutal-bg-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  font-weight: bold;
+  box-shadow: $brutal-shadow-sm;
+}
+
+// ---------------------------------------------------------------------------
+// BRUTALinux Optional Applets (Light & Dark Token Parity)
+// ---------------------------------------------------------------------------
+
+.brutal-clipboard-header,
+.brutal-qs-header {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+  font-weight: bold;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  padding: 6px 12px;
+}
+
+.brutal-clipboard-item,
+.brutal-qs-shortcut {
+  font-weight: bold;
+  border-radius: $brutal-radius-none;
+  transition-duration: 0;
+
+  &:hover,
+  &:active {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+}
+
+.brutal-clipboard-empty {
+  color: $brutal-fg-muted;
+  font-style: italic;
+}
+
+.brutal-clipboard-clear {
+  background-color: $brutal-status-danger;
+  color: $brutal-fg-on-danger;
+  font-weight: bold;
+  border-top: $brutal-border-sm solid $brutal-border-primary;
+
+  &:hover,
+  &:active {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+}
+
+.brutal-qs-label {
+  color: $brutal-fg-primary;
+  font-weight: bold;
+}
+
+.brutal-qs-shortcut {
+  border-top: $brutal-border-sm solid $brutal-border-primary;
+}

@@ -1,0 +1,7 @@
+{
+  "uuid": "brutal-quick-settings@brutalinux",
+  "name": "BRUTALinux Quick Settings",
+  "description": "Yellow + Black Neo-Brutalist volume, brightness, and Wi-Fi quick settings",
+  "icon": "preferences-system",
+  "max-instances": 1
+}

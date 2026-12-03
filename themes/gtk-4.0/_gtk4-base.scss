@@ -1,0 +1,412 @@
+// BRUTALinux — Shared Neo-Brutalist GTK 4 & Libadwaita Stylesheet
+// Expects theme variables from _tokens.scss (generated from tokens/tokens.json).
+
+// GTK 4 / Libadwaita named color exports
+@define-color accent_bg_color #{$brutal-bg-accent};
+@define-color accent_fg_color #{$brutal-fg-on-accent};
+@define-color accent_color #{$brutal-bg-accent};
+@define-color destructive_bg_color #{$brutal-status-danger};
+@define-color destructive_fg_color #{$brutal-fg-on-danger};
+@define-color destructive_color #{$brutal-status-danger};
+@define-color success_bg_color #{$brutal-status-success};
+@define-color success_fg_color #ffffff;
+@define-color success_color #{$brutal-status-success};
+@define-color warning_bg_color #{$brutal-status-warning};
+@define-color warning_fg_color #ffffff;
+@define-color warning_color #{$brutal-status-warning};
+@define-color error_bg_color #{$brutal-status-danger};
+@define-color error_fg_color #{$brutal-fg-on-danger};
+@define-color error_color #{$brutal-status-danger};
+@define-color window_bg_color #{$brutal-bg-canvas};
+@define-color window_fg_color #{$brutal-fg-primary};
+@define-color view_bg_color #{$brutal-bg-surface};
+@define-color view_fg_color #{$brutal-fg-primary};
+@define-color headerbar_bg_color #{$brutal-wm-bg};
+@define-color headerbar_fg_color #{$brutal-wm-title};
+@define-color headerbar_border_color #{$brutal-border-primary};
+@define-color headerbar_backdrop_color #{$brutal-bg-surface-alt};
+@define-color sidebar_bg_color #{$brutal-bg-surface-alt};
+@define-color sidebar_fg_color #{$brutal-fg-primary};
+@define-color sidebar_border_color #{$brutal-border-primary};
+@define-color card_bg_color #{$brutal-bg-surface};
+@define-color card_fg_color #{$brutal-fg-primary};
+@define-color dialog_bg_color #{$brutal-bg-surface};
+@define-color dialog_fg_color #{$brutal-fg-primary};
+@define-color popover_bg_color #{$brutal-bg-surface};
+@define-color popover_fg_color #{$brutal-fg-primary};
+
+window {
+  background-color: $brutal-bg-canvas;
+  color: $brutal-fg-primary;
+  font-family: $brutal-font-sans;
+  border-radius: $brutal-radius-none;
+
+  &.csd {
+    border: $brutal-border-md solid $brutal-border-primary;
+    box-shadow: $brutal-shadow-lg;
+
+    &:backdrop {
+      border-color: $brutal-border-subtle;
+      box-shadow: $brutal-shadow-sm;
+    }
+  }
+}
+
+.view,
+textview,
+textview > text {
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+}
+
+selection {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+}
+
+// ---------------------------------------------------------------------------
+// HeaderBar & Window Controls
+// ---------------------------------------------------------------------------
+
+headerbar {
+  min-height: 42px;
+  padding: 4px 8px;
+  color: $brutal-wm-title;
+  background-color: $brutal-wm-bg;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+
+  &:backdrop {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-bottom-color: $brutal-border-subtle;
+  }
+
+  .title {
+    font-weight: bold;
+  }
+
+  windowcontrols > button {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 2px;
+    margin: 0 2px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface;
+    color: $brutal-fg-primary;
+    box-shadow: $brutal-shadow-sm;
+
+    &:hover {
+      background-color: $brutal-bg-accent;
+      color: $brutal-fg-on-accent;
+    }
+
+    &:active {
+      background-color: $brutal-bg-inverse;
+      color: $brutal-fg-on-inverse;
+      box-shadow: none;
+    }
+
+    &.close {
+      background-color: $brutal-status-danger;
+      color: $brutal-fg-on-danger;
+
+      &:hover {
+        background-color: $brutal-bg-accent;
+        color: $brutal-fg-on-accent;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons, Entries & Controls
+// ---------------------------------------------------------------------------
+
+button {
+  min-height: 28px;
+  padding: 5px 12px;
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+  transition: none;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:active,
+  &:checked {
+    color: $brutal-fg-on-inverse;
+    background-color: $brutal-bg-inverse;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+
+  &.flat {
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+      border-color: $brutal-border-primary;
+      box-shadow: $brutal-shadow-sm;
+    }
+  }
+
+  &.suggested-action {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+
+  &.destructive-action {
+    color: $brutal-fg-on-danger;
+    background-color: $brutal-status-danger;
+  }
+}
+
+.linked > button,
+.linked > entry {
+  border-radius: $brutal-radius-none;
+  margin-start: -2px;
+
+  &:first-child {
+    margin-start: 0;
+  }
+}
+
+entry,
+text {
+  caret-color: $brutal-fg-primary;
+}
+
+entry {
+  min-height: 30px;
+  padding: 4px 8px;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+
+  &:focus-within {
+    outline: $brutal-border-sm solid $brutal-focus-ring;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:disabled {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+}
+
+checkbutton > check,
+checkbutton > radio {
+  min-width: 16px;
+  min-height: 16px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface;
+
+  &:checked,
+  &:indeterminate {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+}
+
+switch {
+  min-width: 48px;
+  min-height: 24px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface-alt;
+  box-shadow: $brutal-shadow-sm;
+
+  &:checked {
+    background-color: $brutal-bg-accent;
+  }
+
+  > slider {
+    min-width: 18px;
+    min-height: 18px;
+    margin: 2px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface;
+  }
+
+  &:checked > slider {
+    background-color: $brutal-fg-on-accent;
+  }
+}
+
+scale {
+  > trough {
+    min-height: 8px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface-alt;
+
+    > highlight {
+      background-color: $brutal-bg-accent;
+    }
+
+    > slider {
+      min-width: 16px;
+      min-height: 16px;
+      margin: -5px;
+      border: $brutal-border-sm solid $brutal-border-primary;
+      border-radius: $brutal-radius-none;
+      background-color: $brutal-bg-surface;
+      box-shadow: $brutal-shadow-sm;
+    }
+  }
+}
+
+progressbar {
+  > trough {
+    min-height: 10px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface-alt;
+
+    > progress {
+      background-color: $brutal-bg-accent;
+      border-radius: $brutal-radius-none;
+    }
+  }
+}
+
+scrollbar {
+  background-color: $brutal-bg-surface-alt;
+
+  > range > trough > slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: 2px;
+    border: 1px solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-fg-muted;
+
+    &:hover,
+    &:active {
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Popovers, Lists, Tabs, Cards & Banners
+// ---------------------------------------------------------------------------
+
+popover > contents {
+  padding: 6px;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-md;
+}
+
+popover modelbutton {
+  min-height: 26px;
+  padding: 4px 10px;
+  font-weight: bold;
+  border-radius: $brutal-radius-none;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+}
+
+listview,
+list {
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+
+  > row {
+    padding: 6px 10px;
+
+    &:hover {
+      background-color: $brutal-bg-surface-alt;
+    }
+
+    &:selected {
+      background-color: $brutal-bg-accent;
+      color: $brutal-fg-on-accent;
+      font-weight: bold;
+    }
+  }
+}
+
+.card,
+.boxed-list {
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+}
+
+tabbar > revealer > box,
+notebook > header {
+  background-color: $brutal-bg-surface-alt;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+}
+
+tabbar tab,
+notebook > header > tabs > tab {
+  min-height: 28px;
+  padding: 4px 12px;
+  font-weight: bold;
+  border: $brutal-border-sm solid transparent;
+  border-radius: $brutal-radius-none;
+  transition: none;
+
+  &:checked,
+  &:selected {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+  }
+}
+
+separator {
+  min-width: 2px;
+  min-height: 2px;
+  background-color: $brutal-border-primary;
+}
+
+tooltip.background {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  font-weight: bold;
+}
+
+toast {
+  background-color: $brutal-bg-inverse;
+  color: $brutal-fg-on-inverse;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-md;
+}

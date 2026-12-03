@@ -1,0 +1,695 @@
+// BRUTALinux — Shared Neo-Brutalist GTK 3 Stylesheet
+// Expects theme variables from _tokens.scss (generated from tokens/tokens.json).
+
+// Standard GTK 3 named color exports (Linux Mint / XApp / Nemo compatible)
+@define-color accent_color #{$brutal-bg-accent};
+@define-color theme_fg_color #{$brutal-fg-primary};
+@define-color theme_text_color #{$brutal-fg-primary};
+@define-color theme_bg_color #{$brutal-bg-canvas};
+@define-color theme_base_color #{$brutal-bg-surface};
+@define-color theme_selected_bg_color #{$brutal-bg-accent};
+@define-color theme_selected_fg_color #{$brutal-fg-on-accent};
+@define-color fg_color #{$brutal-fg-primary};
+@define-color text_color #{$brutal-fg-primary};
+@define-color bg_color #{$brutal-bg-canvas};
+@define-color base_color #{$brutal-bg-surface};
+@define-color selected_bg_color #{$brutal-bg-accent};
+@define-color selected_fg_color #{$brutal-fg-on-accent};
+@define-color insensitive_bg_color #{$brutal-bg-surface-alt};
+@define-color insensitive_fg_color #{$brutal-fg-muted};
+@define-color insensitive_base_color #{$brutal-bg-surface-alt};
+@define-color theme_unfocused_fg_color #{$brutal-fg-secondary};
+@define-color theme_unfocused_text_color #{$brutal-fg-secondary};
+@define-color theme_unfocused_bg_color #{$brutal-bg-canvas};
+@define-color theme_unfocused_base_color #{$brutal-bg-surface};
+@define-color borders #{$brutal-border-primary};
+@define-color unfocused_borders #{$brutal-border-subtle};
+@define-color warning_color #{$brutal-status-warning};
+@define-color error_color #{$brutal-status-danger};
+@define-color success_color #{$brutal-status-success};
+@define-color placeholder_text_color #{$brutal-fg-muted};
+@define-color content_view_bg #{$brutal-bg-surface};
+@define-color wm_title #{$brutal-wm-title};
+@define-color wm_unfocused_title #{$brutal-fg-muted};
+@define-color wm_bg #{$brutal-wm-bg};
+
+* {
+  background-clip: padding-box;
+  outline-color: $brutal-focus-ring;
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: -3px;
+  -gtk-secondary-caret-color: $brutal-bg-accent;
+}
+
+.background {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-canvas;
+  font-family: $brutal-font-sans;
+}
+
+.background:backdrop {
+  color: $brutal-fg-secondary;
+}
+
+*:disabled {
+  -gtk-icon-effect: dim;
+}
+
+.gtkstyle-fallback {
+  background-color: $brutal-bg-canvas;
+  color: $brutal-fg-primary;
+
+  &:hover {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+
+  &:active {
+    background-color: $brutal-bg-inverse;
+    color: $brutal-fg-on-inverse;
+  }
+
+  &:disabled {
+    background-color: $brutal-bg-surface-alt;
+    color: $brutal-fg-muted;
+  }
+}
+
+.view,
+iconview,
+textview text {
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+
+  &:selected,
+  &:selected:focus {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+}
+
+selection,
+label:selected {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+}
+
+.dim-label,
+.subtitle {
+  color: $brutal-fg-muted;
+}
+
+// ---------------------------------------------------------------------------
+// Headerbars, Titlebars & Window Decorations
+// ---------------------------------------------------------------------------
+
+headerbar,
+.titlebar {
+  min-height: 40px;
+  padding: 4px 8px;
+  color: $brutal-wm-title;
+  background-color: $brutal-wm-bg;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: none;
+
+  &:backdrop {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-bottom-color: $brutal-border-subtle;
+  }
+
+  .title {
+    font-weight: bold;
+    padding: 0 12px;
+  }
+
+  .subtitle {
+    font-size: smaller;
+    padding: 0 12px;
+  }
+
+  button.titlebutton {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 2px;
+    margin: 0 2px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface;
+    color: $brutal-fg-primary;
+    box-shadow: $brutal-shadow-sm;
+
+    &:hover {
+      background-color: $brutal-bg-accent;
+      color: $brutal-fg-on-accent;
+    }
+
+    &:active {
+      background-color: $brutal-bg-inverse;
+      color: $brutal-fg-on-inverse;
+      box-shadow: none;
+    }
+
+    &.close {
+      background-color: $brutal-status-danger;
+      color: $brutal-fg-on-danger;
+
+      &:hover {
+        background-color: $brutal-bg-accent;
+        color: $brutal-fg-on-accent;
+      }
+    }
+  }
+}
+
+decoration {
+  border-radius: $brutal-radius-none;
+  border: $brutal-border-md solid $brutal-border-primary;
+  box-shadow: $brutal-shadow-lg;
+
+  &:backdrop {
+    border-color: $brutal-border-subtle;
+    box-shadow: $brutal-shadow-sm;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons
+// ---------------------------------------------------------------------------
+
+button {
+  min-height: 26px;
+  min-width: 18px;
+  padding: 5px 12px;
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+  transition: none;
+
+  &:hover {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:active,
+  &:checked {
+    color: $brutal-fg-on-inverse;
+    background-color: $brutal-bg-inverse;
+    border-color: $brutal-border-primary;
+    box-shadow: none;
+  }
+
+  &:disabled {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+
+  &.flat {
+    border-color: transparent;
+    background-color: transparent;
+    box-shadow: none;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+      border-color: $brutal-border-primary;
+      box-shadow: $brutal-shadow-sm;
+    }
+
+    &:active,
+    &:checked {
+      color: $brutal-fg-on-inverse;
+      background-color: $brutal-bg-inverse;
+      border-color: $brutal-border-primary;
+      box-shadow: none;
+    }
+  }
+
+  &.suggested-action {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+
+    &:hover {
+      background-color: $brutal-bg-accent-hover;
+    }
+  }
+
+  &.destructive-action {
+    color: $brutal-fg-on-danger;
+    background-color: $brutal-status-danger;
+    border-color: $brutal-border-primary;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+.linked > button,
+.linked > entry {
+  border-radius: $brutal-radius-none;
+  margin-left: -2px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Entries, Spinbuttons & ComboBoxes
+// ---------------------------------------------------------------------------
+
+entry {
+  min-height: 28px;
+  padding: 4px 8px;
+  color: $brutal-fg-primary;
+  background-color: $brutal-bg-surface;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-sm;
+  caret-color: $brutal-fg-primary;
+
+  &:focus {
+    border-color: $brutal-focus-ring;
+    box-shadow: $brutal-shadow-md;
+  }
+
+  &:disabled {
+    color: $brutal-fg-muted;
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    box-shadow: none;
+  }
+
+  &.error {
+    border-color: $brutal-status-danger;
+  }
+}
+
+spinbutton {
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface;
+  box-shadow: $brutal-shadow-sm;
+
+  entry {
+    border: none;
+    box-shadow: none;
+  }
+
+  button {
+    border: none;
+    border-left: $brutal-border-sm solid $brutal-border-primary;
+    box-shadow: none;
+  }
+}
+
+combobox button.combo {
+  padding: 4px 8px;
+}
+
+// ---------------------------------------------------------------------------
+// Checkboxes, Radio Buttons & Switches
+// ---------------------------------------------------------------------------
+
+check,
+radio {
+  min-width: 16px;
+  min-height: 16px;
+  margin: 2px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-on-accent;
+
+  &:hover {
+    border-color: $brutal-focus-ring;
+    background-color: $brutal-bg-surface-alt;
+  }
+
+  &:checked,
+  &:indeterminate {
+    background-color: $brutal-bg-accent;
+    border-color: $brutal-border-primary;
+    color: $brutal-fg-on-accent;
+  }
+
+  &:disabled {
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-subtle;
+    color: $brutal-fg-muted;
+  }
+}
+
+check {
+  border-radius: $brutal-radius-none;
+}
+
+radio {
+  border-radius: 0px;
+}
+
+switch {
+  min-width: 48px;
+  min-height: 22px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  background-color: $brutal-bg-surface-alt;
+  color: $brutal-fg-primary;
+  font-weight: bold;
+  box-shadow: $brutal-shadow-sm;
+
+  &:checked {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+
+  &:disabled {
+    border-color: $brutal-border-subtle;
+    color: $brutal-fg-muted;
+    box-shadow: none;
+  }
+
+  slider {
+    min-width: 18px;
+    min-height: 18px;
+    margin: 2px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface;
+  }
+
+  &:checked slider {
+    background-color: $brutal-fg-on-accent;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Scales, Progressbars & Scrollbars
+// ---------------------------------------------------------------------------
+
+scale {
+  min-height: 16px;
+  min-width: 16px;
+  padding: 6px;
+
+  trough {
+    min-height: 8px;
+    min-width: 8px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface-alt;
+  }
+
+  highlight {
+    background-color: $brutal-bg-accent;
+  }
+
+  slider {
+    min-width: 16px;
+    min-height: 16px;
+    margin: -5px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface;
+    box-shadow: $brutal-shadow-sm;
+
+    &:hover {
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+progressbar {
+  color: $brutal-fg-primary;
+  font-weight: bold;
+
+  trough {
+    min-height: 10px;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-bg-surface-alt;
+  }
+
+  progress {
+    min-height: 10px;
+    background-color: $brutal-bg-accent;
+    border-radius: $brutal-radius-none;
+  }
+}
+
+scrollbar {
+  background-color: $brutal-bg-surface-alt;
+  border: 1px solid $brutal-border-subtle;
+
+  slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: 2px;
+    border: 1px solid $brutal-border-primary;
+    border-radius: $brutal-radius-none;
+    background-color: $brutal-fg-muted;
+
+    &:hover,
+    &:active {
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Menus, Popovers, Toolbars & Notebooks
+// ---------------------------------------------------------------------------
+
+menubar {
+  background-color: $brutal-bg-canvas;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  padding: 2px 4px;
+
+  > menuitem {
+    padding: 4px 10px;
+    font-weight: bold;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+menu,
+.menu {
+  padding: 4px 0;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+
+  menuitem {
+    min-height: 22px;
+    padding: 5px 12px;
+    font-weight: bold;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+    }
+
+    &:disabled {
+      color: $brutal-fg-muted;
+    }
+  }
+}
+
+popover.background {
+  padding: 6px;
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+  border: $brutal-border-md solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  box-shadow: $brutal-shadow-md;
+
+  modelbutton {
+    min-height: 26px;
+    padding: 4px 10px;
+    border-radius: $brutal-radius-none;
+    font-weight: bold;
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+    }
+  }
+}
+
+toolbar {
+  padding: 4px 6px;
+  background-color: $brutal-bg-canvas;
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+}
+
+notebook {
+  > header {
+    background-color: $brutal-bg-surface-alt;
+    border-color: $brutal-border-primary;
+
+    &.top {
+      border-bottom: $brutal-border-sm solid $brutal-border-primary;
+    }
+
+    &.bottom {
+      border-top: $brutal-border-sm solid $brutal-border-primary;
+    }
+
+    tabs tab {
+      min-height: 26px;
+      padding: 4px 12px;
+      font-weight: bold;
+      color: $brutal-fg-secondary;
+      border: $brutal-border-sm solid transparent;
+      border-radius: $brutal-radius-none;
+
+      &:hover {
+        color: $brutal-fg-primary;
+        background-color: $brutal-bg-surface;
+      }
+
+      &:checked {
+        color: $brutal-fg-on-accent;
+        background-color: $brutal-bg-accent;
+        border-color: $brutal-border-primary;
+      }
+    }
+  }
+
+  > stack {
+    background-color: $brutal-bg-surface;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lists, TreeViews, Sidebars, Infobars, Tooltips
+// ---------------------------------------------------------------------------
+
+treeview.view {
+  background-color: $brutal-bg-surface;
+  color: $brutal-fg-primary;
+
+  &:selected {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+
+  header button {
+    border-radius: $brutal-radius-none;
+    border-width: 0 1px 2px 0;
+    border-color: $brutal-border-primary;
+    box-shadow: none;
+    background-color: $brutal-bg-surface-alt;
+  }
+}
+
+list,
+.sidebar,
+placessidebar {
+  background-color: $brutal-bg-surface-alt;
+  color: $brutal-fg-primary;
+
+  row {
+    padding: 4px 8px;
+
+    &:hover {
+      background-color: $brutal-bg-surface;
+    }
+
+    &:selected {
+      background-color: $brutal-bg-accent;
+      color: $brutal-fg-on-accent;
+      font-weight: bold;
+    }
+  }
+}
+
+frame > border,
+.frame {
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+}
+
+separator {
+  min-width: 2px;
+  min-height: 2px;
+  background-color: $brutal-border-primary;
+}
+
+tooltip.background {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-none;
+  font-weight: bold;
+}
+
+infobar {
+  border-bottom: $brutal-border-sm solid $brutal-border-primary;
+  font-weight: bold;
+
+  &.info {
+    background-color: $brutal-status-info;
+    color: #ffffff;
+  }
+
+  &.warning {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+  }
+
+  &.error {
+    background-color: $brutal-status-danger;
+    color: $brutal-fg-on-danger;
+  }
+
+  &.question {
+    background-color: $brutal-bg-surface-alt;
+    color: $brutal-fg-primary;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Linux Mint / Nemo Compatibility
+// ---------------------------------------------------------------------------
+
+.nemo-window {
+  .nemo-places-sidebar.frame {
+    border-right: $brutal-border-sm solid $brutal-border-primary;
+  }
+
+  .nemo-inactive-pane .view {
+    background-color: $brutal-bg-surface-alt;
+  }
+
+  .nemo-window-pane widget.entry {
+    border: $brutal-border-sm solid $brutal-border-primary;
+  }
+}
+
+.nemo-desktop.nemo-canvas-item {
+  color: #ffffff;
+  text-shadow: 2px 2px #000000;
+
+  &:selected {
+    background-color: $brutal-bg-accent;
+    color: $brutal-fg-on-accent;
+    text-shadow: none;
+  }
+}

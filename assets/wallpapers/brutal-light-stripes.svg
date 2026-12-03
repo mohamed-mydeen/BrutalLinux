@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <pattern id="diag-light" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="80" height="160" fill="#FFE600"/>
+      <rect x="80" width="80" height="160" fill="#000000"/>
+    </pattern>
+  </defs>
+  <rect width="3840" height="2160" fill="#FFFDF5"/>
+  <polygon points="0,0 1650,0 920,2160 0,2160" fill="url(#diag-light)"/>
+  <line x1="1650" y1="0" x2="920" y2="2160" stroke="#000000" stroke-width="18"/>
+  <rect x="1640" y="540" width="1560" height="1080" fill="#000000"/>
+  <rect x="1600" y="500" width="1560" height="1080" fill="#FFFFFF" stroke="#000000" stroke-width="14"/>
+  <rect x="1600" y="500" width="1560" height="160" fill="#FFE600" stroke="#000000" stroke-width="14"/>
+  <rect x="1700" y="780" width="440" height="440" fill="#000000" stroke="#000000" stroke-width="10"/>
+  <rect x="2240" y="780" width="760" height="90" fill="#000000"/>
+  <rect x="2240" y="930" width="540" height="90" fill="#000000"/>
+  <rect x="2240" y="1080" width="320" height="140" fill="#FFE600" stroke="#000000" stroke-width="10"/>
+</svg>
