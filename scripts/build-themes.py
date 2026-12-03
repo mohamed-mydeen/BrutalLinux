@@ -658,7 +658,7 @@ def render_plank_theme(mode: str) -> str:
         "BottomPadding=3.5\n"
         "ItemPadding=2.5\n"
         "IndicatorSize=5\n"
-        "IconShadowSize=2\n"
+        "IconShadowSize=0\n"
         "UrgentBounceHeight=1.35\n"
         "LaunchBounceHeight=0.625\n"
         "FadeOpacity=0\n"

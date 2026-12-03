@@ -1,0 +1,8 @@
+{
+  "uuid": "brutal-end-session@brutalinux",
+  "name": "BRUTALinux macOS End-Session Dialog",
+  "description": "macOS-style shutdown, restart, and log out confirmation sheet for BRUTALinux",
+  "cinnamon-version": ["6.0", "6.2", "6.4", "6.6"],
+  "icon": "system-shutdown",
+  "url": "https://github.com/mohamed-mydeen/BrutalLinux"
+}

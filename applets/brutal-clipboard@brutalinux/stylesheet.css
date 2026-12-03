@@ -8,6 +8,12 @@
   padding: 6px 12px;
 }
 
+.brutal-clipboard-subheader {
+  font-weight: bold;
+  font-size: 0.9em;
+  padding: 4px 12px;
+}
+
 .brutal-clipboard-item {
   border-radius: 0px;
   font-weight: bold;
@@ -17,6 +23,15 @@
 .brutal-clipboard-item:active {
   background-color: #FFE600;
   color: #000000;
+}
+
+.brutal-clipboard-image-row {
+  spacing: 10px;
+}
+
+.brutal-clipboard-thumb {
+  border: 2px solid #000000;
+  background-color: #FFFFFF;
 }
 
 .brutal-clipboard-empty {

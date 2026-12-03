@@ -1,0 +1,7 @@
+{
+  "enableImageHistory": {
+    "type": "checkbox",
+    "default": true,
+    "description": "Capture copied images and screenshots in memory (max 5, 10 min expiry)"
+  }
+}

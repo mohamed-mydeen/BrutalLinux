@@ -1034,13 +1034,223 @@ StScrollBar {
   box-shadow: $brutal-shadow-lg;
 }
 
-.modal-dialog {
+.modal-dialog,
+.dialog {
   color: $brutal-fg-primary;
   background-color: $brutal-bg-surface;
   border: $brutal-border-md solid $brutal-border-primary;
   border-radius: $brutal-radius-md;
   padding: 20px;
   box-shadow: $brutal-shadow-lg;
+}
+
+.dialog {
+  .dialog-content-box {
+    margin-top: 4px;
+    margin-bottom: 12px;
+    spacing: 16px;
+  }
+
+  .dialog-button-box {
+    spacing: 10px;
+    padding-top: 14px;
+  }
+
+  .dialog-button,
+  .dialog-button:default,
+  .dialog-button:destructive-action {
+    min-height: 24px;
+    min-width: 78px;
+    padding: 8px 15px;
+    transition-duration: 0;
+    font-weight: bold;
+    color: $brutal-fg-primary;
+    background-color: $brutal-bg-surface-alt;
+    border: $brutal-border-sm solid $brutal-border-primary;
+    border-radius: $brutal-radius-sm;
+    box-shadow: $brutal-shadow-sm;
+
+    &:focus {
+      background-color: $brutal-bg-surface;
+      border-color: $brutal-focus-ring;
+      box-shadow: $brutal-shadow-md;
+    }
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+      border-color: $brutal-border-primary;
+      box-shadow: $brutal-shadow-md;
+    }
+
+    &:active {
+      color: $brutal-fg-on-inverse;
+      background-color: $brutal-bg-inverse;
+      border-color: $brutal-border-primary;
+      box-shadow: none;
+    }
+
+    &:insensitive {
+      color: $brutal-fg-muted;
+      background-color: $brutal-bg-surface-alt;
+      border-color: $brutal-border-subtle;
+      box-shadow: none;
+    }
+  }
+
+  .dialog-button:default {
+    color: $brutal-fg-on-accent;
+    background-color: $brutal-bg-accent;
+  }
+
+  .dialog-button:destructive-action {
+    color: $brutal-fg-on-danger;
+    background-color: $brutal-status-danger;
+
+    &:focus {
+      color: $brutal-fg-on-danger;
+      background-color: $brutal-status-danger;
+      box-shadow: $brutal-shadow-md;
+    }
+
+    &:hover {
+      color: $brutal-fg-on-accent;
+      background-color: $brutal-bg-accent;
+      box-shadow: $brutal-shadow-md;
+    }
+  }
+}
+
+.message-dialog-content {
+  spacing: 12px;
+
+  .message-dialog-title {
+    font-weight: bold;
+    font-size: 1.25em;
+    color: $brutal-fg-primary;
+    text-align: center;
+  }
+
+  .message-dialog-description,
+  .message-dialog-caption {
+    color: $brutal-fg-secondary;
+    text-align: center;
+  }
+}
+
+.dialog-list {
+  spacing: 10px;
+  padding: 10px 12px;
+  background-color: $brutal-bg-canvas;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  border-radius: $brutal-radius-sm;
+
+  .dialog-list-title {
+    font-weight: bold;
+    color: $brutal-fg-primary;
+    text-align: left;
+  }
+
+  .dialog-list-scrollview {
+    max-height: 180px;
+  }
+
+  .dialog-list-box {
+    spacing: 8px;
+
+    .dialog-list-item {
+      spacing: 10px;
+      padding: 6px 8px;
+      background-color: $brutal-bg-surface;
+      border: 1px solid $brutal-border-subtle;
+      border-radius: $brutal-radius-sm;
+
+      .dialog-list-item-title {
+        font-weight: bold;
+        color: $brutal-fg-primary;
+      }
+
+      .dialog-list-item-description {
+        color: $brutal-fg-muted;
+        font-size: 0.9em;
+      }
+    }
+  }
+}
+
+.end-session-dialog {
+  min-width: 480px;
+}
+
+.brutal-end-session-dialog {
+  min-width: 540px;
+  max-width: 580px;
+  padding: 24px 26px 20px 26px;
+
+  .dialog-content-box {
+    margin-top: 0;
+    margin-bottom: 14px;
+    spacing: 14px;
+  }
+
+  .dialog-button-box {
+    padding-top: 10px;
+    spacing: 10px;
+  }
+}
+
+.brutal-end-session-hero {
+  spacing: 10px;
+  padding: 2px 8px 6px 8px;
+}
+
+.brutal-end-session-badge {
+  min-width: 56px;
+  max-width: 56px;
+  width: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  height: 56px;
+  border-radius: 30px;
+  border: $brutal-border-sm solid $brutal-border-primary;
+  box-shadow: $brutal-shadow-sm;
+}
+
+.brutal-end-session-badge-danger {
+  background-color: $brutal-status-danger;
+  color: $brutal-fg-on-danger;
+}
+
+.brutal-end-session-badge-warning {
+  background-color: $brutal-bg-accent;
+  color: $brutal-fg-on-accent;
+}
+
+.brutal-end-session-badge-info {
+  background-color: $brutal-status-info;
+  color: $brutal-fg-on-danger;
+}
+
+.brutal-end-session-icon {
+  icon-size: 28px;
+}
+
+.brutal-end-session-title {
+  font-size: 1.25em;
+  font-weight: bold;
+  color: $brutal-fg-primary;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.brutal-end-session-description {
+  font-size: 0.95em;
+  color: $brutal-fg-secondary;
+  text-align: center;
+}
+
+.brutal-end-session-spacer {
+  min-width: 18px;
 }
 
 .modal-dialog-button-box {

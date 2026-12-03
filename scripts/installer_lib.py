@@ -38,6 +38,7 @@ GSETTINGS_TARGETS = [
     ("org.cinnamon", "panels-height"),
     ("org.cinnamon", "panels-autohide"),
     ("org.cinnamon", "enabled-applets"),
+    ("org.cinnamon", "enabled-extensions"),
     ("org.cinnamon.desktop.interface", "gtk-theme"),
     ("org.cinnamon.desktop.interface", "icon-theme"),
     ("org.cinnamon.desktop.interface", "cursor-theme"),
@@ -110,6 +111,20 @@ def render_metatheme_index(mode: str) -> str:
         f"IconTheme={label}\n"
         f"CursorTheme=BRUTALinux-Cursors-{mode.capitalize()}\n"
         "ButtonLayout=close,minimize,maximize:\n"
+    )
+
+
+def render_about_desktop(home_dir: Path) -> str:
+    script_path = ensure_within_home(home_dir / ".local" / "share" / "brutalinux" / "brutalinux-about.py", home_dir)
+    return (
+        "[Desktop Entry]\n"
+        "Type=Application\n"
+        "Name=About BRUTALinux\n"
+        "Comment=BRUTALinux project and creator information\n"
+        f"Exec=python3 {script_path}\n"
+        "Icon=preferences-desktop-theme\n"
+        "Terminal=false\n"
+        "Categories=Settings;System;\n"
     )
 
 
@@ -189,6 +204,25 @@ def build_install_items(home_dir: Path, include_applets: bool = True) -> list[Co
             content=render_plank_autostart(),
         )
     )
+    items.append(
+        CopyItem(
+            src=ROOT / "assets" / "about.json",
+            dst=ensure_within_home(home / ".local" / "share" / "brutalinux" / "about.json", home),
+        )
+    )
+    items.append(
+        CopyItem(
+            src=ROOT / "scripts" / "brutalinux-about.py",
+            dst=ensure_within_home(home / ".local" / "share" / "brutalinux" / "brutalinux-about.py", home),
+        )
+    )
+    items.append(
+        CopyItem(
+            src=None,
+            dst=ensure_within_home(home / ".local" / "share" / "applications" / "brutalinux-about.desktop", home),
+            content=render_about_desktop(home),
+        )
+    )
 
     if include_applets:
         for uuid in ("brutal-clipboard@brutalinux", "brutal-quick-settings@brutalinux"):
@@ -196,6 +230,11 @@ def build_install_items(home_dir: Path, include_applets: bool = True) -> list[Co
                 ROOT / "applets" / uuid,
                 home / ".local" / "share" / "cinnamon" / "applets" / uuid,
             )
+        ext_uuid = "brutal-end-session@brutalinux"
+        add_tree(
+            ROOT / "extensions" / ext_uuid,
+            home / ".local" / "share" / "cinnamon" / "extensions" / ext_uuid,
+        )
 
     return items
 
@@ -271,11 +310,34 @@ def transform_enabled_applets(raw_value: str, include_quick_settings: bool = Tru
     return "[" + ", ".join(repr(item) for item in result) + "]"
 
 
+def transform_enabled_extensions(
+    raw_value: str | None,
+    include_end_session: bool = True,
+) -> str:
+    """Enable BRUTALinux macOS end-session extension while preserving existing user extensions."""
+    if not raw_value or raw_value.strip() == "@as []":
+        entries: list[str] = []
+    else:
+        parsed = ast.literal_eval(raw_value)
+        if not isinstance(parsed, list):
+            raise ValueError("enabled-extensions must be a list")
+        entries = [str(item) for item in parsed]
+
+    ext_uuid = "brutal-end-session@brutalinux"
+    filtered = [item for item in entries if item != ext_uuid]
+    if include_end_session:
+        filtered.append(ext_uuid)
+    if not filtered:
+        return "@as []"
+    return "[" + ", ".join(repr(item) for item in filtered) + "]"
+
+
 def desired_gsettings(
     home_dir: Path,
     variant: str,
     wallpaper_style: str,
     original_applets: str | None = None,
+    original_extensions: str | None = None,
     include_applets: bool = True,
 ) -> dict[str, str]:
     if variant not in ("light", "dark"):
@@ -334,6 +396,11 @@ def desired_gsettings(
         settings["org.cinnamon::enabled-applets"] = transform_enabled_applets(
             original_applets,
             include_quick_settings=include_applets,
+        )
+    if include_applets or original_extensions is not None:
+        settings["org.cinnamon::enabled-extensions"] = transform_enabled_extensions(
+            original_extensions,
+            include_end_session=include_applets,
         )
     return settings
 
@@ -435,11 +502,13 @@ def run_install(
     home = validate_home_dir(home_dir)
     items = build_install_items(home, include_applets=include_applets)
     rc, current_applets, _err = gsettings_fn(["get", "org.cinnamon", "enabled-applets"])
+    rc_ext, current_extensions, _err_ext = gsettings_fn(["get", "org.cinnamon", "enabled-extensions"])
     target_settings = desired_gsettings(
         home,
         variant,
         wallpaper_style,
         original_applets=current_applets if rc == 0 and current_applets else None,
+        original_extensions=current_extensions if rc_ext == 0 and current_extensions else None,
         include_applets=include_applets,
     )
     sdir = state_dir_for(home)
@@ -471,12 +540,13 @@ def run_install(
             created_dirs.append(d)
 
     backed_up = backup_gsettings(backup_path, home, gsettings_fn)
-    if "org.cinnamon::enabled-applets" in backed_up:
+    if "org.cinnamon::enabled-applets" in backed_up or "org.cinnamon::enabled-extensions" in backed_up:
         target_settings = desired_gsettings(
             home,
             variant,
             wallpaper_style,
-            original_applets=backed_up["org.cinnamon::enabled-applets"],
+            original_applets=backed_up.get("org.cinnamon::enabled-applets"),
+            original_extensions=backed_up.get("org.cinnamon::enabled-extensions"),
             include_applets=include_applets,
         )
 
@@ -563,6 +633,9 @@ def run_install(
             text=True,
         )
         _sync_plank_process(start=True)
+        if shutil.which("update-desktop-database"):
+            apps_dir = ensure_within_home(home / ".local" / "share" / "applications", home)
+            subprocess.run(["update-desktop-database", str(apps_dir)], capture_output=True, text=True)
 
     return {
         "mode": "apply",

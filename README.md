@@ -6,10 +6,10 @@ A lightweight **Yellow + Black Neo-Brutalist** theme suite and optional Cinnamon
 
 - **Design Tokens**: Single source of truth ([tokens/tokens.json](./tokens/tokens.json)) with WCAG contrast checks.
 - **Desktop & Window Themes**: Cinnamon, Metacity, GTK 3, and GTK 4/libadwaita Light & Dark themes (`themes/`).
-- **macOS-Inspired Dock & Top Bar**: Translucent frosted-glass Plank dock themes (`themes/plank/`) and centered top-bar clock layout.
+- **macOS-Inspired Dock, Top Bar & Power Dialog**: Translucent frosted-glass Plank dock themes (`themes/plank/`), centered top-bar clock layout, and `brutal-end-session@brutalinux` macOS-style shutdown/restart/logout dialog (`extensions/`).
 - **Icons & Cursors**: Original Light & Dark SVG icon packs (`themes/icons/`) and multi-size XCursor themes (`themes/cursors/`).
 - **Wallpapers**: 14 original Light & Dark SVG wallpapers + optimized 4K PNGs (`assets/wallpapers/`).
-- **Cinnamon Applets**: `brutal-quick-settings@brutalinux` (macOS Control Center with 6 accent presets) and `brutal-clipboard@brutalinux` (local memory-only) (`applets/`).
+- **Cinnamon Applets & About**: `brutal-quick-settings@brutalinux` (macOS Control Center with 6 accent presets), `brutal-clipboard@brutalinux` (local memory-only text & optional image history), and About BRUTALinux (`scripts/brutalinux-about.py`).
 - **User-Level Installer**: Safe home-only install & uninstall with backup/restore (`scripts/install.py`, `scripts/uninstall.py`).
 
 ## Quick Start

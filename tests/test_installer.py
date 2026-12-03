@@ -57,6 +57,7 @@ INITIAL_SETTINGS = {
         "'panel1:right:3:power@cinnamon.org:9', 'panel1:right:4:notifications@cinnamon.org:10', "
         "'panel1:right:5:calendar@cinnamon.org:13', 'panel2:right:0:calendar@cinnamon.org:15']"
     ),
+    ("org.cinnamon", "enabled-extensions"): "@as []",
     ("org.cinnamon.desktop.interface", "gtk-theme"): "'Mint-Y-Dark'",
     ("org.cinnamon.desktop.interface", "icon-theme"): "'Mint-Y'",
     ("org.cinnamon.desktop.interface", "cursor-theme"): "'Bibata-Modern-Classic'",
@@ -158,6 +159,8 @@ class InstallerTests(unittest.TestCase):
             self.assertTrue((home / ".local" / "share" / "plank" / "themes" / "BRUTALinux-Dock-Dark" / "dock.theme").exists())
             self.assertTrue((home / ".config" / "autostart" / "brutalinux-dock.desktop").exists())
             self.assertTrue((home / ".local" / "share" / "cinnamon" / "applets" / "brutal-clipboard@brutalinux" / "applet.js").exists())
+            self.assertTrue((home / ".local" / "share" / "cinnamon" / "extensions" / "brutal-end-session@brutalinux" / "extension.js").exists())
+            self.assertIn("brutal-end-session@brutalinux", gs.store[("org.cinnamon", "enabled-extensions")])
 
             # Re-install light variant; original backup must stay Mint-Y-Dark
             run_install(home, variant="light", wallpaper_style="blocks", apply=True, gsettings_fn=gs)
@@ -186,6 +189,7 @@ class InstallerTests(unittest.TestCase):
             self.assertFalse((home / ".themes" / "BRUTALinux-Light").exists())
             self.assertFalse((home / ".local" / "share" / "plank" / "themes" / "BRUTALinux-Dock-Light").exists())
             self.assertFalse((home / ".config" / "autostart" / "brutalinux-dock.desktop").exists())
+            self.assertFalse((home / ".local" / "share" / "cinnamon" / "extensions" / "brutal-end-session@brutalinux").exists())
             self.assertFalse((home / ".local" / "state" / "brutalinux").exists())
             self.assertTrue(custom_theme.exists())
             self.assertEqual(custom_theme.read_text(encoding="utf-8"), "custom")

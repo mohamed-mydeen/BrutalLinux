@@ -71,6 +71,9 @@ def main() -> int:
     errors.extend(
         run_suite(["cjs", "-I", "applets/brutal-quick-settings@brutalinux", "tests/test_quick_settings_applet.js"])
     )
+    errors.extend(
+        run_suite(["cjs", "-I", "extensions/brutal-end-session@brutalinux", "tests/test_end_session_extension.js"])
+    )
     errors.extend(run_suite(["python3", "tests/test_installer.py"]))
 
     clipboard_css = ROOT / "applets" / "brutal-clipboard@brutalinux" / "stylesheet.css"
@@ -82,6 +85,11 @@ def main() -> int:
     qs_text = qs_css.read_text(encoding="utf-8")
     if qs_text.count("{") != qs_text.count("}") or "#FFE600" in qs_text:
         errors.append(f"Invalid macOS Control Center stylesheet: {qs_css.relative_to(ROOT)}")
+
+    ext_css = ROOT / "extensions" / "brutal-end-session@brutalinux" / "stylesheet.css"
+    ext_text = ext_css.read_text(encoding="utf-8")
+    if ext_text.count("{") != ext_text.count("}") or ".brutal-end-session-dialog" not in ext_text:
+        errors.append(f"Invalid end-session extension stylesheet: {ext_css.relative_to(ROOT)}")
 
     if errors:
         for err in errors:

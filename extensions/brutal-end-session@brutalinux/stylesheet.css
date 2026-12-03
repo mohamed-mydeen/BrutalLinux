@@ -1,0 +1,37 @@
+/* Fallback styling for BRUTALinux macOS End-Session Dialog when non-BRUTALinux Cinnamon theme is active. */
+
+.brutal-end-session-dialog {
+  min-width: 540px;
+  max-width: 580px;
+  padding: 24px 26px 20px 26px;
+}
+
+.brutal-end-session-hero {
+  spacing: 12px;
+  padding: 4px 6px 8px 6px;
+}
+
+.brutal-end-session-badge {
+  min-width: 56px;
+  max-width: 56px;
+  width: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  height: 56px;
+  border-radius: 30px;
+}
+
+.brutal-end-session-title {
+  font-size: 1.25em;
+  font-weight: bold;
+  text-align: center;
+}
+
+.brutal-end-session-description {
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.brutal-end-session-spacer {
+  min-width: 16px;
+}
